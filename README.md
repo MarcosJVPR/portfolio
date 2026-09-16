@@ -1,8 +1,11 @@
 # Portafolio · Marcos Pérez
 
+[![CI](https://github.com/MarcosJVPR/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/MarcosJVPR/portfolio/actions/workflows/ci.yml)
+
 Sitio personal bilingüe (ES/EN) con dirección de arte Solarpunk + Yoshi's Island.
-React 18 + Vite + Tailwind 4 + Three.js + React Router 6, sin plantillas ni
-componentes de terceros.
+React 18 + Vite 8 + Tailwind 4 + Three.js + React Router 7, sin plantillas ni
+componentes de terceros. Todo el CSS, todos los SVG y los tres shaders GLSL de la
+escena son propios.
 
 ## Arrancar
 
