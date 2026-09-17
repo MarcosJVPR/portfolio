@@ -1,16 +1,21 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { LanguageProvider } from '../i18n/LanguageContext'
 import Proyectos from '../components/Proyectos'
+import CajaSituaciones from '../components/CajaSituaciones'
+import Contacto from '../components/Contacto'
+import DiagramaArquitectura from '../components/DiagramaArquitectura'
+import { diagramas } from '../data/diagramas'
 import Hero from '../components/Hero'
 import Trayectoria from '../components/Trayectoria'
 import PieDePagina from '../components/PieDePagina'
 import BarraSuperior from '../components/BarraSuperior'
 import ProyectoDetalle from '../paginas/ProyectoDetalle'
-import CajaSituaciones from '../components/CajaSituaciones'
 import { casos, proyectos, proyectoSiguiente } from '../data/projects'
+import App from '../App'
+import { idiomaDeRuta, sinIdioma } from '../i18n/LanguageContext'
 
 function montar(componente, ruta = '/') {
   return render(
@@ -77,9 +82,9 @@ describe('navegación e idioma', () => {
     const casos = screen
       .getAllByRole('link')
       .map((enlace) => enlace.getAttribute('href'))
-      .filter((destino) => destino && destino.startsWith('/proyectos/'))
+      .filter((destino) => destino && destino.startsWith('/es/proyectos/'))
     proyectos.forEach((proyecto) => {
-      expect(casos).toContain(`/proyectos/${proyecto.slug}`)
+      expect(casos).toContain(`/es/proyectos/${proyecto.slug}`)
     })
   })
 
@@ -118,7 +123,7 @@ describe('navegación e idioma', () => {
     const destinos = within(navegacion)
       .getAllByRole('link')
       .map((enlace) => enlace.getAttribute('href'))
-    expect(destinos).toEqual(['/#proyectos', '/#casos', '/#trayectoria', '/#sobre', '/#contacto'])
+    expect(destinos).toEqual(['/es#proyectos', '/es#casos', '/es#trayectoria', '/es#sobre', '/es#contacto'])
   })
 
   it('la página de detalle muestra arquitectura, casos y proyecto siguiente', () => {
@@ -171,5 +176,161 @@ describe('portada para quien contrata', () => {
       'href',
       'mailto:perezmarcosjulio@gmail.com'
     )
+  })
+})
+
+describe('diagramas de arquitectura', () => {
+  it('los cuatro proyectos tienen diagrama', () => {
+    proyectos.forEach((proyecto) => {
+      expect(diagramas[proyecto.slug]).toBeDefined()
+    })
+  })
+
+  it('cada etiqueta y cada detalle existe en los dos idiomas', () => {
+    Object.values(diagramas).forEach((columnas) => {
+      columnas.forEach((columna) => {
+        columna.nodos.forEach((nodo) => {
+          ;[nodo.etiqueta, nodo.detalle, columna.titulo].forEach((valor) => {
+            if (valor && typeof valor !== 'string') {
+              expect(valor.es).toBeTruthy()
+              expect(valor.en).toBeTruthy()
+            }
+          })
+        })
+      })
+    })
+  })
+
+  it('el diagrama pinta una caja por nodo y una flecha entre columnas', () => {
+    const columnas = diagramas['lente-democratica']
+    const nodos = columnas.reduce((total, columna) => total + columna.nodos.length, 0)
+    const { container } = montar(<DiagramaArquitectura columnas={columnas} acento="#c0632b" />)
+    expect(container.querySelectorAll('rect')).toHaveLength(nodos)
+    expect(container.querySelector('svg').getAttribute('viewBox')).toMatch(/^0 0 \d+ \d+$/)
+  })
+})
+
+describe('rutas por idioma', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.localStorage.setItem('marcos-portfolio-idioma', 'es')
+  })
+
+  it('reconoce el idioma de la ruta y sabe quitarlo', () => {
+    expect(idiomaDeRuta('/es')).toBe('es')
+    expect(idiomaDeRuta('/en/proyectos/zolarium')).toBe('en')
+    expect(idiomaDeRuta('/proyectos/zolarium')).toBeNull()
+    expect(sinIdioma('/en/proyectos/zolarium')).toBe('/proyectos/zolarium')
+    expect(sinIdioma('/es')).toBe('')
+    expect(sinIdioma('/')).toBe('')
+  })
+
+  it('la raíz redirige al idioma guardado y pinta la portada', () => {
+    montar(<App />, '/')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/marcos pérez/i)
+    expect(document.documentElement.lang).toBe('es')
+  })
+
+  it('cada ruta de idioma sirve su contenido', () => {
+    const { unmount } = montar(<App />, '/en')
+    expect(screen.getByText(/some projects i brought to life/i)).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe('en')
+    unmount()
+
+    montar(<App />, '/es')
+    expect(screen.getByText(/algunos proyectos a los que he dado vida/i)).toBeInTheDocument()
+  })
+
+  it('declara canonical y los tres hreflang', () => {
+    montar(<App />, '/es/proyectos/zolarium')
+    const alternos = [...document.querySelectorAll('link[rel="alternate"]')].map((nodo) => [
+      nodo.getAttribute('hreflang'),
+      nodo.getAttribute('href')
+    ])
+    expect(alternos.map(([etiqueta]) => etiqueta).sort()).toEqual(['en', 'es', 'x-default'])
+    alternos.forEach(([, destino]) => expect(destino).toMatch(/\/proyectos\/zolarium$/))
+    expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toMatch(/\/es\/proyectos\/zolarium$/)
+  })
+
+  it('el conmutador de idioma cambia la URL sin perder la página', async () => {
+    const usuario = userEvent.setup()
+    montar(<App />, '/es/proyectos/zolarium')
+    await usuario.click(screen.getByRole('button', { name: /cambiar idioma|switch language/i }))
+    expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toMatch(/\/en\/proyectos\/zolarium$/)
+  })
+})
+
+describe('capturas dentro del marco de navegador', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.localStorage.setItem('marcos-portfolio-idioma', 'es')
+  })
+
+  it('cada captura es un img real, no un fondo CSS', () => {
+    montar(<Proyectos />)
+    proyectos.forEach((proyecto) => {
+      const imagen = screen.getAllByAltText(proyecto.nombre)[0]
+      expect(imagen.tagName).toBe('IMG')
+      expect(imagen).toHaveAttribute('src', proyecto.imagen)
+    })
+  })
+
+  it('las tarjetas bajo el pliegue cargan en diferido y la destacada no', () => {
+    montar(<Proyectos />)
+    const imagenes = screen.getAllByRole('img')
+    expect(imagenes.filter((nodo) => nodo.getAttribute('loading') === 'lazy')).toHaveLength(imagenes.length - 1)
+    expect(imagenes.some((nodo) => nodo.getAttribute('loading') === 'eager')).toBe(true)
+  })
+
+  it('el marco muestra el dominio real del proyecto', () => {
+    montar(<Proyectos />)
+    proyectos.forEach((proyecto) => {
+      const dominio = new URL(proyecto.url).hostname.replace(/^www\./, '')
+      expect(screen.getAllByText(dominio).length).toBeGreaterThan(0)
+    })
+  })
+})
+
+describe('mascota en el prado de contacto', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.localStorage.setItem('marcos-portfolio-idioma', 'es')
+  })
+
+  it('no aparece en el héroe ni en la caja', () => {
+    const { container: heroe } = montar(<Hero />)
+    expect(heroe.querySelector('.mascota')).toBeNull()
+    const { container: caja } = montar(<CajaSituaciones />)
+    expect(caja.querySelector('.mascota')).toBeNull()
+  })
+
+  it('vive en contacto y saluda al entrar en pantalla', async () => {
+    const consultaPrevia = window.matchMedia
+    const observadorPrevio = window.IntersectionObserver
+    window.matchMedia = (consulta) => ({
+      matches: consulta.includes('min-width: 721px'),
+      media: consulta,
+      addEventListener: () => {},
+      removeEventListener: () => {}
+    })
+    window.IntersectionObserver = class {
+      constructor(alObservar) {
+        this.alObservar = alObservar
+      }
+      observe() {
+        this.alObservar([{ isIntersecting: true }])
+      }
+      disconnect() {}
+    }
+
+    const { container } = montar(<Contacto />)
+    const nodo = container.querySelector('.mascota')
+    expect(nodo).not.toBeNull()
+    expect(container.querySelectorAll('.mascota-pata')).toHaveLength(2)
+
+    await waitFor(() => expect(container.querySelector('.mascota').className).toContain('mascota-salta'))
+
+    window.matchMedia = consultaPrevia
+    window.IntersectionObserver = observadorPrevio
   })
 })

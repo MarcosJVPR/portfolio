@@ -21,7 +21,7 @@ function Hoja({ activo }) {
 }
 
 export default function BarraSuperior() {
-  const { t, idioma, alternar } = useLang()
+  const { t, idioma, alternar, ruta } = useLang()
   const [abierto, setAbierto] = useState(false)
   const contenedor = useRef(null)
 
@@ -52,13 +52,13 @@ export default function BarraSuperior() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <div className="cristal mx-auto flex w-full max-w-5xl items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-6">
-        <Link to="/" className="font-semibold tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+        <Link to={ruta()} className="font-semibold tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
           Marcos Pérez
         </Link>
 
         <nav className="hidden items-center gap-5 md:flex" aria-label={t.nav.secciones}>
           {secciones.map((seccion) => (
-            <Link key={seccion.id} to={`/#${seccion.id}`} className="text-sm font-semibold transition-opacity hover:opacity-60">
+            <Link key={seccion.id} to={ruta(`#${seccion.id}`)} className="text-sm font-semibold transition-opacity hover:opacity-60">
               {seccion.texto}
             </Link>
           ))}
@@ -101,7 +101,7 @@ export default function BarraSuperior() {
                   <Link
                     key={seccion.id}
                     role="menuitem"
-                    to={`/#${seccion.id}`}
+                    to={ruta(`#${seccion.id}`)}
                     onClick={() => setAbierto(false)}
                     className="desplegable-fila block rounded-2xl px-4 py-2.5 text-sm font-semibold hover:bg-white/45"
                     style={{ animationDelay: `${40 * indice}ms` }}

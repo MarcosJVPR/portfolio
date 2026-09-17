@@ -1,4 +1,5 @@
 import { useLang } from '../i18n/LanguageContext'
+import Mascota from './Mascota'
 
 export default function Contacto() {
   const { t } = useLang()
@@ -34,6 +35,7 @@ export default function Contacto() {
           </a>
         </div>
       </div>
+      <Mascota />
       <div className="banda-prado" aria-hidden="true" />
     </section>
   )

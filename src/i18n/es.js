@@ -88,10 +88,10 @@ export default {
     ],
     habilidadesTitulo: 'Con lo que trabajo',
     habilidades: [
-      { grupo: 'Frontend', items: 'React, TypeScript, Vite, Tailwind, Framer Motion, Vue 3, Redux' },
-      { grupo: 'Backend y datos', items: 'Node.js, Python, Flask, PostgreSQL, Supabase, MongoDB, SQL, REST' },
-      { grupo: 'Infraestructura', items: 'Vercel, Docker, Azure CI/CD, Git, GitHub, Bash, Agile/Scrum' },
-      { grupo: 'También he tocado', items: 'Java con JUnit, Three.js y shaders GLSL, Vitest y Testing Library' }
+      { grupo: 'Frontend', items: 'React, TypeScript, Vite, Tailwind, Framer Motion, Vue 3, Redux', donde: 'Lente Democrática y este sitio' },
+      { grupo: 'Backend y datos', items: 'Node.js, Python, Flask, PostgreSQL, Supabase, MongoDB, SQL, REST', donde: 'Lente Democrática y PYME Copilot' },
+      { grupo: 'Infraestructura', items: 'Vercel, Docker, Azure CI/CD, Git, GitHub, Bash, Agile/Scrum', donde: 'Zero Latency y Zolarium' },
+      { grupo: 'También he tocado', items: 'Java con JUnit, Three.js y shaders GLSL, Vitest y Testing Library', donde: 'Three.js y GLSL en el héroe de este sitio' }
     ]
   },
   trayectoria: {

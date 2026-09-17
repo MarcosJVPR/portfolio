@@ -10,7 +10,7 @@ function Flecha() {
 }
 
 export default function PieDePagina() {
-  const { t } = useLang()
+  const { t, ruta } = useLang()
 
   const secciones = [
     { id: 'proyectos', texto: t.nav.proyectos },
@@ -33,7 +33,7 @@ export default function PieDePagina() {
           <ul className="pie-lista">
             {secciones.map((seccion) => (
               <li key={seccion.id}>
-                <Link to={`/#${seccion.id}`} className="pie-enlace">
+                <Link to={ruta(`#${seccion.id}`)} className="pie-enlace">
                   {seccion.texto}
                 </Link>
               </li>

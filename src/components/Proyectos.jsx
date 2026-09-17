@@ -3,9 +3,11 @@ import { proyectos } from '../data/projects'
 import { useLang } from '../i18n/LanguageContext'
 import TarjetaObturador from './TarjetaObturador'
 import ArteProyecto from './ArteProyecto'
+import MarcoNavegador, { dominioDe } from './MarcoNavegador'
+import EsquinasEncuadre from './EsquinasEncuadre'
 
 function Destacado({ proyecto }) {
-  const { t, idioma } = useLang()
+  const { t, idioma, ruta } = useLang()
   const contenido = proyecto[idioma]
 
   return (
@@ -17,13 +19,13 @@ function Destacado({ proyecto }) {
         className="relative block min-h-[20rem]"
         aria-label={`${proyecto.nombre}: ${t.proyectos.verSitio}`}
       >
-        <div
-          className="obturador-revelado bg-cover bg-top"
-          style={{ backgroundImage: `url(${proyecto.imagen})`, backgroundColor: 'var(--color-papel-hondo)' }}
-        />
+        <div className="obturador-revelado">
+          <MarcoNavegador imagen={proyecto.imagen} alt={proyecto.nombre} dominio={dominioDe(proyecto.url)} prioridad />
+        </div>
         <div className="obturador-panel">
           <ArteProyecto id={proyecto.id} />
         </div>
+        <EsquinasEncuadre />
         <span
           className="absolute left-5 top-5 z-[3] rounded-full px-3 py-1 text-xs font-bold"
           style={{ background: 'var(--color-papel)', border: '1.5px solid var(--borde-tinta)' }}
@@ -71,7 +73,7 @@ function Destacado({ proyecto }) {
           <a href={proyecto.url} target="_blank" rel="noreferrer" className="boton boton-solido">
             {t.proyectos.verSitio}
           </a>
-          <Link to={`/proyectos/${proyecto.slug}`} className="enlace-caso">
+          <Link to={ruta(`/proyectos/${proyecto.slug}`)} className="enlace-caso">
             {t.proyectos.verDetalle}
           </Link>
           {proyecto.repo && (
@@ -86,7 +88,7 @@ function Destacado({ proyecto }) {
 }
 
 export default function Proyectos() {
-  const { t } = useLang()
+  const { t, ruta } = useLang()
   const destacado = proyectos.find((proyecto) => proyecto.destacado)
   const resto = proyectos.filter((proyecto) => !proyecto.destacado)
 

@@ -87,10 +87,10 @@ export default {
     ],
     habilidadesTitulo: 'What I build with',
     habilidades: [
-      { grupo: 'Frontend', items: 'React, TypeScript, Vite, Tailwind, Framer Motion, Vue 3, Redux' },
-      { grupo: 'Backend and data', items: 'Node.js, Python, Flask, PostgreSQL, Supabase, MongoDB, SQL, REST' },
-      { grupo: 'Infrastructure', items: 'Vercel, Docker, Azure CI/CD, Git, GitHub, Bash, Agile/Scrum' },
-      { grupo: 'Also shipped with', items: 'Java with JUnit, Three.js and GLSL shaders, Vitest and Testing Library' }
+      { grupo: 'Frontend', items: 'React, TypeScript, Vite, Tailwind, Framer Motion, Vue 3, Redux', donde: 'Lente Democrática and this site' },
+      { grupo: 'Backend and data', items: 'Node.js, Python, Flask, PostgreSQL, Supabase, MongoDB, SQL, REST', donde: 'Lente Democrática and PYME Copilot' },
+      { grupo: 'Infrastructure', items: 'Vercel, Docker, Azure CI/CD, Git, GitHub, Bash, Agile/Scrum', donde: 'Zero Latency and Zolarium' },
+      { grupo: 'Also shipped with', items: 'Java with JUnit, Three.js and GLSL shaders, Vitest and Testing Library', donde: 'Three.js and GLSL in this hero' }
     ]
   },
   trayectoria: {

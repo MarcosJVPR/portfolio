@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
+import { useEnPantalla } from '../hooks/useEnPantalla'
 import { AdditiveBlending, BackSide, Color, DoubleSide } from 'three'
 import { pulso } from '../estado/pulso'
 
@@ -77,10 +78,10 @@ void main() {
   float dispersion = mix(3.4 + aSemilla * 2.1, 1.0, suave);
 
   pos *= dispersion;
-  float empuje = uPulso * (0.14 + sin(uTime * 2.1 + aSemilla * 6.2831) * 0.05);
+  float empuje = uPulso * (0.055 + sin(uTime * 2.1 + aSemilla * 6.2831) * 0.02);
   pos += normalize(pos) * (pulso + uPuntero * 0.09 + empuje) * suave;
   vec4 vista = modelViewMatrix * vec4(pos, 1.0);
-  gl_PointSize = (11.0 + aSemilla * 15.0) * (1.0 + uPulso * 0.55) * (1.0 / -vista.z) * mix(0.3, 1.0, suave);
+  gl_PointSize = (11.0 + aSemilla * 15.0) * (1.0 + uPulso * 0.16) * (1.0 / -vista.z) * mix(0.3, 1.0, suave);
   gl_Position = projectionMatrix * vista;
 }
 `
@@ -101,8 +102,8 @@ void main() {
   float borde = smoothstep(0.5, 0.05, r);
   vec3 color = mix(uCobre, uSol, vSemilla);
   color = mix(color, uCrema, smoothstep(0.82, 1.0, vSemilla));
-  color = mix(color, uCrema, vPulso * 0.32);
-  gl_FragColor = vec4(color, borde * (0.92 + vPulso * 0.18) * smoothstep(0.0, 0.14, vEntrada));
+  color = mix(color, uCrema, vPulso * 0.14);
+  gl_FragColor = vec4(color, borde * (0.92 + vPulso * 0.06) * smoothstep(0.0, 0.14, vEntrada));
 }
 `
 
@@ -128,10 +129,10 @@ varying vec3 vNormal;
 varying vec3 vVista;
 
 void main() {
-  float fresnel = pow(1.0 - max(dot(vNormal, vVista), 0.0), 2.4 - uPulso * 0.9);
+  float fresnel = pow(1.0 - max(dot(vNormal, vVista), 0.0), 2.4 - uPulso * 0.35);
   vec3 color = mix(uCielo, uCrema, fresnel);
-  color = mix(color, uSol, uPulso * 0.4);
-  gl_FragColor = vec4(color, fresnel * (0.5 + uPulso * 0.34));
+  color = mix(color, uSol, uPulso * 0.18);
+  gl_FragColor = vec4(color, fresnel * (0.5 + uPulso * 0.14));
 }
 `
 
@@ -223,7 +224,7 @@ function EsferaParticulas({ cantidad = 3400, radio = 1.22 }) {
     material.current.uniforms.uPuntero.value = puntero.current
     const actual = material.current.uniforms.uPulso.value
     material.current.uniforms.uPulso.value = actual + (pulso.objetivo - actual) * Math.min(1, delta * 5.5)
-    puntos.current.rotation.y += delta * (0.075 + material.current.uniforms.uPulso.value * 0.14)
+    puntos.current.rotation.y += delta * (0.075 + material.current.uniforms.uPulso.value * 0.05)
     puntos.current.rotation.x = estado.pointer.y * 0.22
     puntos.current.rotation.z = estado.pointer.x * 0.12
   })
@@ -283,10 +284,13 @@ function Burbuja({ radio = 1.34 }) {
 }
 
 export default function Scene() {
+  const [contenedor, activo] = useEnPantalla()
+
   return (
-    <div className="lienzo-fondo" aria-hidden="true">
+    <div ref={contenedor} className="lienzo-fondo" aria-hidden="true">
       <Canvas
         dpr={[1, 1.75]}
+        frameloop={activo ? 'always' : 'never'}
         gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
         camera={{ position: [0, 0, 5], fov: 44 }}
       >

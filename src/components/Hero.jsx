@@ -1,7 +1,8 @@
-import { Suspense, lazy, useCallback, useRef, useState } from 'react'
+import { Suspense, lazy } from 'react'
 import { useLang } from '../i18n/LanguageContext'
 import { useEscenaActiva } from '../hooks/useEscenaActiva'
 import { useConsulta } from '../hooks/useConsulta'
+import { useArrastrable } from '../hooks/useArrastrable'
 import { encenderPulso, apagarPulso } from '../estado/pulso'
 import Monedas from './Monedas'
 
@@ -9,80 +10,23 @@ const cargarEscena = () => import('./Scene')
 const Scene = lazy(cargarEscena)
 
 function Burbujas({ marcadores }) {
-  const [desplazos, setDesplazos] = useState({})
-  const arrastre = useRef(null)
-
-  const pintar = useCallback(() => {
-    const activo = arrastre.current
-    if (!activo) return
-    activo.cuadro = 0
-    activo.nodo.style.translate = `${activo.x}px ${activo.y}px`
-  }, [])
-
-  const alBajar = useCallback((evento, indice) => {
-    const nodo = evento.currentTarget
-    nodo.setPointerCapture(evento.pointerId)
-    nodo.classList.add('arrastrando')
-    const previo = arrastre.previos?.[indice] || { x: 0, y: 0 }
-    arrastre.current = {
-      indice,
-      nodo,
-      inicioX: evento.clientX,
-      inicioY: evento.clientY,
-      baseX: previo.x,
-      baseY: previo.y,
-      x: previo.x,
-      y: previo.y,
-      cuadro: 0
-    }
-    nodo.style.translate = `${previo.x}px ${previo.y}px`
-  }, [])
-
-  const alMover = useCallback(
-    (evento) => {
-      const activo = arrastre.current
-      if (!activo) return
-      activo.x = activo.baseX + (evento.clientX - activo.inicioX)
-      activo.y = activo.baseY + (evento.clientY - activo.inicioY)
-      if (!activo.cuadro) activo.cuadro = window.requestAnimationFrame(pintar)
-    },
-    [pintar]
-  )
-
-  const alSoltar = useCallback((evento) => {
-    const activo = arrastre.current
-    if (evento.currentTarget.hasPointerCapture(evento.pointerId)) {
-      evento.currentTarget.releasePointerCapture(evento.pointerId)
-    }
-    if (!activo) return
-    if (activo.cuadro) window.cancelAnimationFrame(activo.cuadro)
-    const { indice, x, y } = activo
-    arrastre.previos = { ...(arrastre.previos || {}), [indice]: { x, y } }
-    arrastre.current = null
-    setDesplazos((previas) => ({ ...previas, [indice]: { x, y } }))
-  }, [])
+  const { manejadores, estilo, movido } = useArrastrable()
 
   return (
     <ul className="hero-burbujas">
-      {marcadores.map((marcador, indice) => {
-        const movida = desplazos[indice]
-        return (
-          <li
-            key={marcador.texto}
-            className={`hero-marcador hero-burbuja${movida ? ' arrastrando' : ''}`}
-            style={movida ? { translate: `${movida.x}px ${movida.y}px` } : undefined}
-            onPointerEnter={() => encenderPulso(indice)}
-            onPointerLeave={apagarPulso}
-            onPointerDown={(evento) => alBajar(evento, indice)}
-            onPointerMove={alMover}
-            onPointerUp={alSoltar}
-            onPointerCancel={alSoltar}
-          >
-            <span className="hero-marcador-cifra">{marcador.cifra}</span>
-            <span className="hero-marcador-texto">{marcador.texto}</span>
-          </li>
-        )
-      })}
+      {marcadores.map((marcador, indice) => (
+        <li
+          key={marcador.texto}
+          className={`hero-marcador hero-burbuja${movido(indice) ? ' desplazado' : ''}`}
+          style={estilo(indice)}
+          onPointerEnter={() => encenderPulso(indice)}
+          onPointerLeave={apagarPulso}
+          {...manejadores(indice)}
+        >
+          <span className="hero-marcador-cifra">{marcador.cifra}</span>
+          <span className="hero-marcador-texto">{marcador.texto}</span>
+        </li>
+      ))}
     </ul>
   )
 }
@@ -91,6 +35,7 @@ export default function Hero() {
   const { t } = useLang()
   const escenaActiva = useEscenaActiva(cargarEscena)
   const haySitio = useConsulta('(min-width: 1024px)')
+  const tarjeta = useArrastrable()
 
   return (
     <section id="inicio" className="relative flex min-h-screen flex-col justify-end overflow-hidden">
@@ -98,6 +43,8 @@ export default function Hero() {
         src="/arte/hero-ciudad-1920.webp"
         srcSet="/arte/hero-ciudad-1280.webp 1280w, /arte/hero-ciudad-1920.webp 1920w, /arte/hero-ciudad-2560.webp 2560w"
         sizes="100vw"
+        width="1920"
+        height="1014"
         alt=""
         aria-hidden="true"
         fetchpriority="high"
@@ -119,8 +66,12 @@ export default function Hero() {
       {haySitio && <Burbujas marcadores={t.hero.marcadores} />}
 
       <div className="envoltura hero-envoltura relative z-40 pb-14">
-        <div className="cristal entrada hero-tarjeta inline-flex flex-col gap-3 rounded-[2rem] px-7 py-6">
-          <p className="inline-flex items-center gap-2 text-sm font-semibold">
+        <div
+          className="cristal entrada hero-tarjeta inline-flex flex-col gap-3"
+          style={tarjeta.estilo('tarjeta')}
+          {...tarjeta.manejadores('tarjeta', 'a, button')}
+        >
+          <p className="hero-disponible inline-flex items-center gap-2 text-sm font-semibold">
             <span aria-hidden="true" style={{ color: 'var(--color-hoja)' }}>
               &#9679;
             </span>

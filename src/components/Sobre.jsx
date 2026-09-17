@@ -58,6 +58,7 @@ export default function Sobre() {
                   <dd className="mt-0.5 text-[0.95rem]" style={{ color: 'var(--color-tinta-suave)' }}>
                     {bloque.items}
                   </dd>
+                  {bloque.donde && <dd className="habilidad-donde">{bloque.donde}</dd>}
                 </div>
               ))}
             </dl>

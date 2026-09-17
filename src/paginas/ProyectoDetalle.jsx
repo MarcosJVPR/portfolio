@@ -1,12 +1,14 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
 import { casosDeProyecto, proyectoPorSlug, proyectoSiguiente } from '../data/projects'
+import { diagramaDeProyecto } from '../data/diagramas'
+import DiagramaArquitectura from '../components/DiagramaArquitectura'
 import { useLang } from '../i18n/LanguageContext'
 import FichaCaso from '../components/FichaCaso'
 
 export default function ProyectoDetalle() {
   const { slug } = useParams()
-  const { t, idioma } = useLang()
+  const { t, idioma, ruta } = useLang()
   const proyecto = proyectoPorSlug(slug)
 
   useEffect(() => {
@@ -22,6 +24,7 @@ export default function ProyectoDetalle() {
   const contenido = proyecto[idioma]
   const casos = casosDeProyecto(proyecto.id)
   const siguiente = proyectoSiguiente(proyecto.slug)
+  const diagrama = diagramaDeProyecto(proyecto.slug)
 
   return (
     <article>
@@ -32,7 +35,7 @@ export default function ProyectoDetalle() {
           aria-hidden="true"
         />
         <div className="envoltura relative z-10">
-          <Link to="/#proyectos" className="text-sm font-semibold underline underline-offset-4">
+          <Link to={ruta('#proyectos')} className="text-sm font-semibold underline underline-offset-4">
             {t.detalle.volver}
           </Link>
 
@@ -86,6 +89,9 @@ export default function ProyectoDetalle() {
       <section className="seccion pt-0">
         <div className="envoltura">
           <h2 className="subrayado-sol inline text-[clamp(1.6rem,1.2rem+1.6vw,2.3rem)]">{t.detalle.arquitectura}</h2>
+
+          {diagrama && <DiagramaArquitectura columnas={diagrama} acento={proyecto.acento} />}
+
           <ul className="mt-8 grid gap-4">
             {contenido.arquitectura.map((punto) => (
               <li
@@ -149,7 +155,7 @@ export default function ProyectoDetalle() {
           </div>
 
           <Link
-            to={`/proyectos/${siguiente.slug}`}
+            to={ruta(`/proyectos/${siguiente.slug}`)}
             className="papel mt-8 flex flex-wrap items-center justify-between gap-4 p-7 transition-transform hover:-translate-y-1"
             style={{ borderRadius: 'var(--radius-hoja)' }}
           >

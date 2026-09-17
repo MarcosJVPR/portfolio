@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
 import ArteProyecto from './ArteProyecto'
+import MarcoNavegador, { dominioDe } from './MarcoNavegador'
+import EsquinasEncuadre from './EsquinasEncuadre'
 
 export default function TarjetaObturador({ proyecto }) {
-  const { t, idioma } = useLang()
+  const { t, idioma, ruta } = useLang()
   const contenido = proyecto[idioma]
 
   return (
@@ -16,13 +18,13 @@ export default function TarjetaObturador({ proyecto }) {
         className="relative block aspect-[16/11] w-full overflow-hidden"
         style={{ borderBottom: '1.5px solid var(--borde-tinta)' }}
       >
-        <span
-          className="obturador-revelado block bg-cover bg-top"
-          style={{ backgroundImage: `url(${proyecto.imagen})`, backgroundColor: 'var(--color-papel-hondo)' }}
-        />
+        <span className="obturador-revelado block">
+          <MarcoNavegador imagen={proyecto.imagen} alt={proyecto.nombre} dominio={dominioDe(proyecto.url)} />
+        </span>
         <span className="obturador-panel block">
           <ArteProyecto id={proyecto.id} />
         </span>
+        <EsquinasEncuadre />
       </a>
 
       <div className="relative z-[3] flex flex-1 flex-col gap-4 p-6" style={{ background: 'inherit' }}>
@@ -53,7 +55,7 @@ export default function TarjetaObturador({ proyecto }) {
           <a href={proyecto.url} target="_blank" rel="noreferrer" className="boton boton-hueco !py-2 !text-sm">
             {t.proyectos.verSitio}
           </a>
-          <Link to={`/proyectos/${proyecto.slug}`} className="enlace-caso">
+          <Link to={ruta(`/proyectos/${proyecto.slug}`)} className="enlace-caso">
             {t.proyectos.verDetalle}
           </Link>
           {proyecto.repo && (
