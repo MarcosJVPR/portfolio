@@ -14,8 +14,13 @@ export default {
     casos: 'How I work',
     trayectoria: 'Experience',
     sobre: 'About',
-    contacto: 'Contact'
+    contacto: 'Contact',
+    disponible: 'Available',
+    cv: 'CV',
+    cvEtiqueta: 'Download CV as PDF',
+    escribeme: 'Email me'
   },
+  sello: 'Marcos Pérez · Fullstack · Madrid · ',
   idioma: {
     etiqueta: 'Change language',
     otro: 'Español'

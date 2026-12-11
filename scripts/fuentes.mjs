@@ -2,7 +2,7 @@ import { mkdir, writeFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 
 const ORIGEN =
-  'https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,400..900&family=Karla:wght@300..800&display=swap'
+  'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap'
 const CARPETA = 'public/fuentes'
 const HOJA = 'src/fuentes.css'
 const NAVEGADOR =
@@ -16,7 +16,7 @@ async function traer(url, tipo) {
 
 function nombrar(url, indice) {
   const limpio = url.split('?')[0]
-  const familia = limpio.includes('/fraunces/') ? 'fraunces' : limpio.includes('/karla/') ? 'karla' : 'fuente'
+  const familia = limpio.includes('/archivo/') ? 'archivo' : 'fuente'
   return `${familia}-${String(indice).padStart(2, '0')}.woff2`
 }
 
