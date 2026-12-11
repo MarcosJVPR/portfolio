@@ -20,7 +20,37 @@ export default {
     cvEtiqueta: 'Descargar CV en PDF',
     escribeme: 'Escríbeme'
   },
-  sello: 'Marcos Pérez · Fullstack · Madrid · ',
+  sello: 'CÓDIGO CON CRITERIO * MARCOS PÉREZ * ',
+  estudio: {
+    entrar: 'Entrar',
+    conSonido: 'con sonido',
+    sinSonido: 'Entrar sin sonido',
+    saltar: 'Saltar intro',
+    cargando: 'Cargando',
+    lema: 'Una web que se nota hecha a mano. Código que aguanta tráfico real. Eso es lo que buscas.',
+    pieHero: 'CÓDIGO CON CRITERIO · MADRID',
+    notificaciones: [
+      { quien: 'Reclutadora · Madrid', hora: 'ahora', texto: 'Hola, ¿quién ha hecho esta web?' },
+      { quien: 'Lector de Lente Democrática', hora: 'hace 2 min', texto: '¿Cómo sabes lo que votó mi diputado?' },
+      { quien: 'Cliente de PYME Copilot', hora: 'hace 5 min', texto: 'Me ha citado la cláusula exacta del contrato. ¿Cómo?' },
+      { quien: 'Equipo de producto', hora: 'hace 9 min', texto: 'Alguien nos ha pasado tu portfolio.' }
+    ],
+    nube: { antes: 'HAGO SOFTWARE', cursiva: 'para', despues: 'ESE MOMENTO.' },
+    atras: 'Atrás',
+    seguir: 'Seguir',
+    manifiesto: [
+      ['Ya sabes la ', '*diferencia.*', ' Entre una web que funciona y una que se recuerda.'],
+      ['Convierto datos abiertos, documentos y procesos lentos en productos que la gente usa de verdad: votaciones del Congreso en lenguaje llano, asistentes que citan su fuente, apps que llegan a la tienda.'],
+      ['No me quedo en la demo. Mido, pruebo, despliego y vuelvo a medir. Si algo no aguanta tráfico real, no está terminado.'],
+      ['Eso es lo que buscas. Alguien que deja el sitio mejor de lo que lo encontró.']
+    ],
+    confianza: { antes: 'PARA QUIENES', cursiva: 'no', despues: 'QUIEREN JUGAR SEGURO.' },
+    testimonioPendiente: 'Testimonio pendiente: pide una frase a alguien con quien hayas trabajado.',
+    cierreTexto: 'Has visto lo que es un producto con criterio. Si quieres uno en tu equipo, hablemos.',
+    cierre: { antes: 'LO MÁS SEGURO AHORA', medio: 'ES SER', cursiva: 'inconfundible.' },
+    controles: { pausar: 'Pausar vídeo', reproducir: 'Reproducir vídeo', sonido: 'Activar sonido', silencio: 'Silenciar' },
+    correo: 'Escribir un correo'
+  },
   idioma: {
     etiqueta: 'Cambiar idioma',
     otro: 'English'

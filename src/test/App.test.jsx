@@ -117,13 +117,13 @@ describe('navegación e idioma', () => {
     expect(document.documentElement.lang).toBe('en')
   })
 
-  it('la navegación de escritorio enlaza a las cinco secciones de la portada', () => {
+  it('la navegación de escritorio enlaza a las cuatro secciones de la portada', () => {
     montar(<BarraSuperior />)
     const navegacion = screen.getByRole('navigation')
     const destinos = within(navegacion)
       .getAllByRole('link')
       .map((enlace) => enlace.getAttribute('href'))
-    expect(destinos).toEqual(['/es#proyectos', '/es#casos', '/es#trayectoria', '/es#sobre', '/es#contacto'])
+    expect(destinos).toEqual(['/es#proyectos', '/es#trayectoria', '/es#sobre', '/es#contacto'])
   })
 
   it('la página de detalle muestra arquitectura, casos y proyecto siguiente', () => {
