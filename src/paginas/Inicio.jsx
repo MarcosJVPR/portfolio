@@ -1,19 +1,24 @@
 import Hero from '../components/Hero'
 import Proyectos from '../components/Proyectos'
-import CajaSituaciones from '../components/CajaSituaciones'
-import Trayectoria from '../components/Trayectoria'
-import Sobre from '../components/Sobre'
-import Contacto from '../components/Contacto'
+import Intro from '../estudio/Intro'
+import NubeFotos from '../estudio/NubeFotos'
+import Manifiesto from '../estudio/Manifiesto'
+import Confianza from '../estudio/Confianza'
+import Cierre from '../estudio/Cierre'
+import Controles from '../estudio/Controles'
+import { cambiarMedio } from '../estudio/medioEstado'
 
 export default function Inicio() {
   return (
     <>
+      <Intro alEntrar={(conSonido) => cambiarMedio({ sonido: conSonido, pausado: false })} />
       <Hero />
+      <NubeFotos />
       <Proyectos />
-      <CajaSituaciones />
-      <Trayectoria />
-      <Sobre />
-      <Contacto />
+      <Manifiesto />
+      <Confianza />
+      <Cierre />
+      <Controles />
     </>
   )
 }

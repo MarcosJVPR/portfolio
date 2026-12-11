@@ -6,7 +6,7 @@ import { medios } from '../data/medios'
 export default function SelloGiratorio({ className = '' }) {
   const { t } = useLang()
   const [logo, setLogo] = useState(medios.logo.sello)
-  const texto = t.sello.repeat(2)
+  const texto = t.sello
 
   return (
     <div className={`sello ${className}`} aria-hidden="true">
@@ -15,7 +15,7 @@ export default function SelloGiratorio({ className = '' }) {
           <path id="sello-circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
         <text>
-          <textPath href="#sello-circulo" textLength="490">
+          <textPath href="#sello-circulo" textLength="488" lengthAdjust="spacing">
             {texto}
           </textPath>
         </text>

@@ -20,7 +20,37 @@ export default {
     cvEtiqueta: 'Download CV as PDF',
     escribeme: 'Email me'
   },
-  sello: 'Marcos Pérez · Fullstack · Madrid · ',
+  sello: 'CODE WITH JUDGEMENT * MARCOS PÉREZ * ',
+  estudio: {
+    entrar: 'Enter',
+    conSonido: 'with sound',
+    sinSonido: 'Enter without sound',
+    saltar: 'Skip intro',
+    cargando: 'Loading',
+    lema: 'A site that feels handmade. Code that holds up under real traffic. That is what you are after.',
+    pieHero: 'CODE WITH JUDGEMENT · MADRID',
+    notificaciones: [
+      { quien: 'Recruiter · Madrid', hora: 'now', texto: 'Hi, who made this site?' },
+      { quien: 'Lente Democrática reader', hora: '2 min ago', texto: 'How do you know how my MP voted?' },
+      { quien: 'PYME Copilot client', hora: '5 min ago', texto: 'It quoted the exact contract clause. How?' },
+      { quien: 'Product team', hora: '9 min ago', texto: 'Someone just sent us your portfolio.' }
+    ],
+    nube: { antes: 'I BUILD SOFTWARE', cursiva: 'for', despues: 'THAT MOMENT.' },
+    atras: 'Back',
+    seguir: 'Next',
+    manifiesto: [
+      ['You already know the ', '*difference.*', ' Between a site that works and one that is remembered.'],
+      ['I turn open data, documents and slow processes into products people actually use: parliamentary votes in plain language, assistants that cite their source, apps that ship to the store.'],
+      ['I do not stop at the demo. I measure, test, ship and measure again. If it cannot take real traffic, it is not done.'],
+      ['That is what you are after. Someone who leaves the place better than he found it.']
+    ],
+    confianza: { antes: 'FOR THOSE WHO', cursiva: "don't", despues: 'WANT TO PLAY IT SAFE.' },
+    testimonioPendiente: 'Testimonial pending: ask someone you worked with for a line.',
+    cierreTexto: 'You have seen what a product built with judgement looks like. If you want one on your team, let us talk.',
+    cierre: { antes: 'THE SAFEST THING NOW', medio: 'IS TO BE', cursiva: 'unmistakable.' },
+    controles: { pausar: 'Pause video', reproducir: 'Play video', sonido: 'Turn sound on', silencio: 'Mute' },
+    correo: 'Send an email'
+  },
   idioma: {
     etiqueta: 'Change language',
     otro: 'Español'
