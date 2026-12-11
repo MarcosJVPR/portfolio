@@ -12,8 +12,8 @@
   --color-cielo: #6fc3c9;
   --color-cobre: #c2703d;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-cuerpo: "Karla", system-ui, sans-serif;
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-cuerpo: "Archivo", system-ui, sans-serif;
 
   --radius-hoja: 1.75rem 0.5rem 1.75rem 0.5rem;
 }
@@ -61,7 +61,6 @@ body::before {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 60, "WONK" 1;
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.018em;
@@ -339,7 +338,6 @@ a {
 
 .cifra {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 80, "WONK" 1;
   font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
   font-weight: 700;
   line-height: 1;
@@ -1783,5 +1781,216 @@ article[id] {
 @media (prefers-reduced-motion: reduce) {
   .destellos {
     display: none;
+  }
+}
+/* ───────── Fase 1: cielo día/noche, ciudad, sello y barra de reclutador ───────── */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+:root {
+  --peso-noche: 0;
+  --peso-calido: 0;
+  --peso-dia: 1;
+  --sol-x: 50%;
+  --sol-y: 14%;
+}
+
+html.con-cielo body {
+  background-color: #0c1424;
+}
+html.con-cielo body::before {
+  display: none;
+}
+
+.cielo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cielo-capa {
+  position: absolute;
+  inset: 0;
+}
+.cielo-noche {
+  background: linear-gradient(to bottom, #070b18 0%, #121b38 55%, #23305a 100%);
+}
+.cielo-calido {
+  opacity: var(--peso-calido);
+  background: linear-gradient(to bottom, #3b3f78 0%, #c8678a 45%, #f2a65e 78%, #f7d28c 100%);
+}
+.cielo-dia {
+  opacity: var(--peso-dia);
+  background:
+    radial-gradient(ellipse 80% 55% at 12% 0%, color-mix(in oklab, var(--color-sol) 30%, transparent), transparent 70%),
+    linear-gradient(to bottom, #9fd4e6 0%, #cfe9ec 45%, var(--color-papel) 100%);
+}
+
+.cielo-estrellas {
+  position: absolute;
+  inset: 0 0 30% 0;
+  opacity: calc(var(--peso-noche) * 0.9);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 42%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 41% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 33%, #fff, transparent),
+    radial-gradient(1px 1px at 67% 8%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 79% 27%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 51%, #fff, transparent),
+    radial-gradient(1px 1px at 6% 58%, #fff, transparent),
+    radial-gradient(1px 1px at 34% 66%, #fff, transparent),
+    radial-gradient(1px 1px at 94% 14%, #fff, transparent);
+  background-size: 420px 420px;
+}
+
+.cielo-astro {
+  position: absolute;
+  left: var(--sol-x);
+  top: var(--sol-y);
+  width: clamp(4rem, 9vw, 8rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: calc(1 - var(--peso-noche));
+  background: radial-gradient(circle, #fff7d6 0%, var(--color-sol) 45%, transparent 70%);
+  filter: blur(2px);
+}
+
+.ciudad {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(7rem, 22vh, 13rem);
+}
+.edificio {
+  fill: color-mix(in oklab, #0d1530 calc(40% + var(--peso-noche) * 60%), #5f7f8f);
+}
+.ventana {
+  fill: #ffd27a;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.barrio.encendido .ventana {
+  opacity: calc(0.3 + var(--peso-noche) * 0.7 + var(--peso-calido) * 0.4);
+}
+
+/* Las nubes de sección dejan ver el cielo */
+html.con-cielo .seccion-nube::before,
+html.con-cielo .seccion-pradera::before {
+  opacity: 0.35;
+}
+
+/* Texto que va directamente sobre el cielo: claro de noche */
+html[data-fase='noche'] .seccion > .envoltura > :is(h2, p),
+html[data-fase='noche'] .seccion > .envoltura > div > :is(h2, p) {
+  color: var(--color-papel);
+}
+html[data-fase='noche'] .seccion,
+html[data-fase='noche'] footer {
+  --borde-tinta: color-mix(in oklab, var(--color-papel) 30%, transparent);
+}
+
+/* Hero con vídeo */
+.hero-velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(7 11 24 / 0.35), transparent 40%, rgb(7 11 24 / 0.55));
+}
+
+/* Sello giratorio */
+.sello {
+  position: relative;
+  width: clamp(7rem, 11vw, 9.5rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.sello-anillo {
+  position: absolute;
+  inset: 0;
+  animation: sello-girar 18s linear infinite;
+}
+.sello-anillo text {
+  fill: var(--color-papel);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sello-logo {
+  width: 42%;
+  height: auto;
+}
+.hero-sello {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3.5rem);
+  bottom: clamp(1.5rem, 6vh, 4rem);
+  z-index: 40;
+}
+@keyframes sello-girar {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Barra de reclutador */
+.barra-disponible {
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-musgo);
+}
+.barra-punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-hoja);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-hoja) 60%, transparent);
+  animation: barra-latido 2.4s ease-out infinite;
+}
+.barra-accion {
+  border: 1.5px solid var(--borde-tinta);
+  transition: background-color 200ms, color 200ms;
+}
+.barra-accion:hover,
+.barra-accion:focus-visible {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+}
+.barra-cv {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+}
+.barra-cv:hover,
+.barra-cv:focus-visible {
+  background: var(--color-musgo);
+}
+@keyframes barra-latido {
+  70% {
+    box-shadow: 0 0 0 0.45rem transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sello-anillo,
+  .barra-punto {
+    animation: none;
+  }
+  .ventana {
+    transition: none;
   }
 }

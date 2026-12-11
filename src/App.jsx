@@ -3,6 +3,7 @@ import { useLang, IDIOMAS } from './i18n/LanguageContext'
 import BarraSuperior from './components/BarraSuperior'
 import SketchFilters from './components/SketchFilters'
 import Grano from './components/Grano'
+import Cielo from './components/Cielo'
 import MarcoPapel from './components/MarcoPapel'
 import Destellos from './components/Destellos'
 import DesplazarArriba from './components/DesplazarArriba'
@@ -27,6 +28,7 @@ export default function App() {
       <a href="#contenido" className="saltar-contenido">
         {t.saltar}
       </a>
+      <Cielo />
       <SketchFilters />
       <Metadatos />
       <Medicion />

@@ -50,7 +50,7 @@ export default function BarraSuperior() {
   ]
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <header className="barra-superior fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <div className="cristal mx-auto flex w-full max-w-5xl items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-6">
         <Link to={ruta()} className="font-semibold tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
           Marcos Pérez
@@ -65,6 +65,25 @@ export default function BarraSuperior() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <span className="barra-disponible hidden text-xs font-bold lg:inline-flex" title={t.hero.disponibilidad}>
+            <span className="barra-punto" aria-hidden="true" />
+            {t.nav.disponible}
+          </span>
+          <a
+            href={`mailto:${t.contacto.email}`}
+            className="barra-accion hidden rounded-full px-3 py-1.5 text-sm font-bold sm:inline-flex"
+          >
+            {t.nav.escribeme}
+          </a>
+          <a
+            href="/cv/Marcos_Perez_CV.pdf"
+            download
+            aria-label={t.nav.cvEtiqueta}
+            className="barra-accion barra-cv rounded-full px-3 py-1.5 text-sm font-bold"
+          >
+            {t.nav.cv}
+            <span aria-hidden="true"> ↓</span>
+          </a>
           <button
             type="button"
             onClick={alternar}

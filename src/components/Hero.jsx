@@ -1,10 +1,13 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { useLang } from '../i18n/LanguageContext'
 import { useEscenaActiva } from '../hooks/useEscenaActiva'
 import { useConsulta } from '../hooks/useConsulta'
 import { useArrastrable } from '../hooks/useArrastrable'
 import { encenderPulso, apagarPulso } from '../estado/pulso'
 import Monedas from './Monedas'
+import SelloGiratorio from './SelloGiratorio'
+import { medios } from '../data/medios'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const cargarEscena = () => import('./Scene')
 const Scene = lazy(cargarEscena)
@@ -31,6 +34,46 @@ function Burbujas({ marcadores }) {
   )
 }
 
+// Vídeo de fondo. Si aún no existe el fichero o el usuario pide menos
+// movimiento, se queda la imagen fija.
+function VideoHero() {
+  const reducido = useReducedMotion()
+  const [poster, setPoster] = useState(medios.hero.poster)
+  const [videoRoto, setVideoRoto] = useState(false)
+
+  return (
+    <>
+      <img
+        src={poster}
+        onError={() => setPoster(medios.hero.posterRespaldo)}
+        width="1920"
+        height="1080"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      {!reducido && !videoRoto && (
+        <video
+          className="hero-video absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          onError={() => setVideoRoto(true)}
+        >
+          <source src={medios.hero.videoWebm} type="video/webm" />
+          <source src={medios.hero.video} type="video/mp4" onError={() => setVideoRoto(true)} />
+        </video>
+      )}
+      <div className="hero-velo" aria-hidden="true" />
+    </>
+  )
+}
+
 export default function Hero() {
   const { t } = useLang()
   const escenaActiva = useEscenaActiva(cargarEscena)
@@ -39,18 +82,7 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="relative flex min-h-screen flex-col justify-end overflow-hidden">
-      <img
-        src="/arte/hero-ciudad-1920.webp"
-        srcSet="/arte/hero-ciudad-1280.webp 1280w, /arte/hero-ciudad-1920.webp 1920w, /arte/hero-ciudad-2560.webp 2560w"
-        sizes="100vw"
-        width="1920"
-        height="1014"
-        alt=""
-        aria-hidden="true"
-        fetchpriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      <VideoHero />
 
       {escenaActiva && (
         <Suspense fallback={null}>
@@ -62,6 +94,8 @@ export default function Hero() {
       <div className="motas" aria-hidden="true" />
 
       <Monedas />
+
+      <SelloGiratorio className="hero-sello" />
 
       {haySitio && <Burbujas marcadores={t.hero.marcadores} />}
 

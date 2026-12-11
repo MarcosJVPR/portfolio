@@ -98,11 +98,13 @@ export default function Proyectos() {
         <h2 className="subrayado-sol inline">{t.proyectos.titulo}</h2>
         <p className="mt-6 text-lg">{t.proyectos.entrada}</p>
 
-        <div className="mt-12">{destacado && <Destacado proyecto={destacado} />}</div>
+        <div className="mt-12" data-ciudad={proyectos.indexOf(destacado)}>{destacado && <Destacado proyecto={destacado} />}</div>
 
         <div className="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {resto.map((proyecto) => (
-            <TarjetaObturador key={proyecto.id} proyecto={proyecto} />
+            <div key={proyecto.id} data-ciudad={proyectos.indexOf(proyecto)}>
+              <TarjetaObturador proyecto={proyecto} />
+            </div>
           ))}
         </div>
       </div>
