@@ -30,10 +30,14 @@ export default {
     lema: 'A site that feels handmade. Code that holds up under real traffic. That is what you are after.',
     pieHero: 'CODE WITH JUDGEMENT · MADRID',
     notificaciones: [
-      { quien: 'Recruiter · Madrid', hora: 'now', texto: 'Hi, who made this site?' },
-      { quien: 'Lente Democrática reader', hora: '2 min ago', texto: 'How do you know how my MP voted?' },
-      { quien: 'PYME Copilot client', hora: '5 min ago', texto: 'It quoted the exact contract clause. How?' },
-      { quien: 'Product team', hora: '9 min ago', texto: 'Someone just sent us your portfolio.' }
+      { quien: 'Recruiter · Madrid', hora: 'now', texto: "Isn't he the guy who made Lente Democrática?" },
+      { quien: 'Dev group chat', hora: '1 min ago', texto: "Wasn't he working with City Voice?" },
+      { quien: 'Sara', hora: '2 min ago', texto: 'Hey! I love Zolarium, I use it offline on the metro 🙌' },
+      { quien: 'Data journalist', hora: '4 min ago', texto: 'Finally someone checks what parties promise against how they vote.' },
+      { quien: 'CTO · Startup', hora: '6 min ago', texto: 'The PYME Copilot guy, the assistant that cites its sources. Send me his CV.' },
+      { quien: 'Javi', hora: '9 min ago', texto: "Wait, wasn't he behind the Zero Latency VR systems?" },
+      { quien: 'Product manager', hora: '12 min ago', texto: 'He cut City Voice load times by 25%. I want that.' },
+      { quien: 'Mum', hora: '15 min ago', texto: 'Son, I saw you on the internet 😅' }
     ],
     nube: { antes: 'I BUILD SOFTWARE', cursiva: 'for', despues: 'THAT MOMENT.' },
     atras: 'Back',
