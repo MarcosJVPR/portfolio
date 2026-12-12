@@ -30,10 +30,14 @@ export default {
     lema: 'Una web que se nota hecha a mano. Código que aguanta tráfico real. Eso es lo que buscas.',
     pieHero: 'CÓDIGO CON CRITERIO · MADRID',
     notificaciones: [
-      { quien: 'Reclutadora · Madrid', hora: 'ahora', texto: 'Hola, ¿quién ha hecho esta web?' },
-      { quien: 'Lector de Lente Democrática', hora: 'hace 2 min', texto: '¿Cómo sabes lo que votó mi diputado?' },
-      { quien: 'Cliente de PYME Copilot', hora: 'hace 5 min', texto: 'Me ha citado la cláusula exacta del contrato. ¿Cómo?' },
-      { quien: 'Equipo de producto', hora: 'hace 9 min', texto: 'Alguien nos ha pasado tu portfolio.' }
+      { quien: 'Reclutadora · Madrid', hora: 'ahora', texto: '¿Este no es el que hizo Lente Democrática?' },
+      { quien: 'Grupo de devs', hora: 'hace 1 min', texto: '¿No estaba trabajando con City Voice?' },
+      { quien: 'Sara', hora: 'hace 2 min', texto: '¡Me encanta Zolarium! La uso sin conexión en el metro 🙌' },
+      { quien: 'Periodista de datos', hora: 'hace 4 min', texto: 'Por fin alguien cruza lo que prometen con lo que votan.' },
+      { quien: 'CTO · Startup', hora: 'hace 6 min', texto: 'El de PYME Copilot, el asistente que cita la fuente. Pásame su CV.' },
+      { quien: 'Javi', hora: 'hace 9 min', texto: 'Oye, ¿el de las salas VR de Zero Latency no era él?' },
+      { quien: 'Product manager', hora: 'hace 12 min', texto: 'Le bajó un 25% los tiempos de carga a City Voice. Quiero eso.' },
+      { quien: 'Mamá', hora: 'hace 15 min', texto: 'Hijo, te he visto en internet 😅' }
     ],
     nube: { antes: 'HAGO SOFTWARE', cursiva: 'para', despues: 'ESE MOMENTO.' },
     atras: 'Atrás',
