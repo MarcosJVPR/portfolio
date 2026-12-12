@@ -49,15 +49,6 @@ export default function Manifiesto() {
 
   return (
     <section id="sobre" ref={raiz} className="manifiesto">
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
-        <filter id="pixelar" x="0" y="0">
-          <feFlood x="2" y="2" height="2" width="2" />
-          <feComposite width="6" height="6" />
-          <feTile result="rejilla" />
-          <feComposite in="SourceGraphic" in2="rejilla" operator="in" />
-          <feMorphology operator="dilate" radius="3" />
-        </filter>
-      </svg>
       <div className="manifiesto-texto">
         {t.estudio.manifiesto.map((parrafo, i) =>
           i === 0 ? (

@@ -9,7 +9,7 @@ function Tarjeta({ proyecto, indice }) {
   const contenido = proyecto[idioma]
 
   return (
-    <article className="carta" style={{ '--giro': `${indice % 2 ? 2.5 : -2}deg` }} data-carta>
+    <article className="carta" data-carta>
       <a href={proyecto.url} target="_blank" rel="noreferrer" className="carta-imagen" aria-label={`${proyecto.nombre}: ${t.proyectos.verSitio}`}>
         <img src={proyecto.imagen} alt={proyecto.nombre} width="1280" height="800" loading={indice ? 'lazy' : 'eager'} decoding="async" />
       </a>
@@ -50,13 +50,24 @@ export default function Proyectos() {
         start: 'top top',
         end: () => `+=${recorrido()}`,
         pin: el.querySelector('.carrusel-fijo'),
-        scrub: 1,
+        pinSpacing: true,
+        anticipatePin: 1,
+        scrub: true,
         invalidateOnRefresh: true
       }
     })
-    gsap.utils.toArray(el.querySelectorAll('[data-carta]')).forEach((carta) => {
-      gsap.fromTo(carta, { rotate: 0 }, { rotate: 'var(--giro)', ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: true } })
-    })
+    // Cada carta se inclina un poco según lo lejos que esté del centro
+    const cartas = [...el.querySelectorAll('[data-carta]')]
+    const inclinar = () => {
+      const centro = window.innerWidth / 2
+      cartas.forEach((carta) => {
+        const caja = carta.getBoundingClientRect()
+        const distancia = (caja.left + caja.width / 2 - centro) / centro
+        gsap.set(carta, { rotate: distancia * 3, y: Math.abs(distancia) * 18 })
+      })
+    }
+    gsap.ticker.add(inclinar)
+    return () => gsap.ticker.remove(inclinar)
   })
 
   // Atrás / Seguir mueven el scroll una carta
