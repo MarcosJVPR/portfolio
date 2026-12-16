@@ -30,10 +30,10 @@ export default {
     lema: 'A site that feels handmade. Code that holds up under real traffic. That is what you are after.',
     pieHero: 'CODE WITH JUDGEMENT · MADRID',
     notificaciones: [
-      { quien: 'Recruiter · Madrid', hora: 'now', texto: 'Hi, who made this site?' },
-      { quien: 'Lente Democrática reader', hora: '2 min ago', texto: 'How do you know how my MP voted?' },
-      { quien: 'PYME Copilot client', hora: '5 min ago', texto: 'It quoted the exact contract clause. How?' },
-      { quien: 'Product team', hora: '9 min ago', texto: 'Someone just sent us your portfolio.' }
+      { quien: 'Laura', hora: 'now', texto: "Isn't he the guy who made Lente Democrática?" },
+      { quien: 'Dani', hora: '1 min ago', texto: "Wasn't he working with City Voice?" },
+      { quien: 'Sara', hora: '3 min ago', texto: 'Hey! I loved Zolarium!' },
+      { quien: 'Mamá ❤️', hora: '5 min ago', texto: '¡Hijo, saliste en internet! ¡Te vi! 😍' }
     ],
     nube: { antes: 'I BUILD SOFTWARE', cursiva: 'for', despues: 'THAT MOMENT.' },
     atras: 'Back',

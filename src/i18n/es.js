@@ -30,10 +30,10 @@ export default {
     lema: 'Una web que se nota hecha a mano. Código que aguanta tráfico real. Eso es lo que buscas.',
     pieHero: 'CÓDIGO CON CRITERIO · MADRID',
     notificaciones: [
-      { quien: 'Reclutadora · Madrid', hora: 'ahora', texto: 'Hola, ¿quién ha hecho esta web?' },
-      { quien: 'Lector de Lente Democrática', hora: 'hace 2 min', texto: '¿Cómo sabes lo que votó mi diputado?' },
-      { quien: 'Cliente de PYME Copilot', hora: 'hace 5 min', texto: 'Me ha citado la cláusula exacta del contrato. ¿Cómo?' },
-      { quien: 'Equipo de producto', hora: 'hace 9 min', texto: 'Alguien nos ha pasado tu portfolio.' }
+      { quien: 'Laura', hora: 'ahora', texto: '¿Este no es el que hizo Lente Democrática?' },
+      { quien: 'Dani', hora: 'hace 1 min', texto: '¿No estaba trabajando con City Voice?' },
+      { quien: 'Sara', hora: 'hace 3 min', texto: '¡Ey! ¡Me encantó Zolarium!' },
+      { quien: 'Mamá ❤️', hora: 'hace 5 min', texto: '¡Hijo, saliste en internet! ¡Te vi! 😍' }
     ],
     nube: { antes: 'HAGO SOFTWARE', cursiva: 'para', despues: 'ESE MOMENTO.' },
     atras: 'Atrás',
