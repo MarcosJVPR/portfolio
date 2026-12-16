@@ -4,7 +4,7 @@ import { useLang } from '../i18n/LanguageContext'
 const iniciales = (texto) =>
   texto
     .split(/[\s·]+/)
-    .filter(Boolean)
+    .filter((p) => /^\p{L}/u.test(p))
     .slice(0, 2)
     .map((p) => p[0])
     .join('')
