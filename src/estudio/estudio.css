@@ -806,3 +806,13 @@ main#contenido > :not(section) {
     display: none;
   }
 }
+
+/* Logros del pie de portada: una sola línea, sin cortes */
+.portada-pie .hero-marcador {
+  display: inline;
+  max-width: none;
+  white-space: nowrap;
+}
+.asterisco {
+  margin-inline: -0.06em;
+}
