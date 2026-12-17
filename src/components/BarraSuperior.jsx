@@ -13,7 +13,7 @@ export default function BarraSuperior() {
   return (
     <header className="barra">
       <Link to={ruta()} className="barra-marca">
-        marcos<span className="asterisco">*</span>pérez
+        marcos pérez
       </Link>
 
       <nav className="barra-nav" aria-label={t.nav.secciones}>

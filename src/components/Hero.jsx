@@ -76,7 +76,7 @@ export default function Hero() {
 
       <h1 className="portada-titulo">
         <span className="portada-marca" aria-hidden="true">
-          marcos<span className="asterisco">*</span>pérez
+          marcos pérez
         </span>
         <span className="sr-only">
           {t.hero.nombre}, {t.hero.rol}

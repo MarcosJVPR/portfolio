@@ -29,11 +29,6 @@ body::before {
   display: none;
 }
 
-.asterisco {
-  font-weight: 300;
-  vertical-align: 0.35em;
-  font-size: 0.6em;
-}
 
 em,
 .cursiva {
@@ -812,7 +807,4 @@ main#contenido > :not(section) {
   display: inline;
   max-width: none;
   white-space: nowrap;
-}
-.asterisco {
-  margin-inline: -0.06em;
 }
