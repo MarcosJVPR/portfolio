@@ -2,13 +2,13 @@ import { useLang } from '../i18n/LanguageContext'
 import { proyectos } from '../data/projects'
 import { testimonios } from '../data/testimonios'
 
-const STACK = [...new Set(proyectos.flatMap((p) => p.stack || []))]
+// Solo tecnología, sin versiones repetidas (React 18 y React 19 → React)
+const STACK = [...new Set(proyectos.flatMap((p) => p.stack || []).map((s) => s.replace(/\s+\d+(\.\d+)*$/, '')))]
 
-// Empresas y tecnología en una cinta infinita, y testimonios debajo
+// Stack en una cinta infinita, empresas en la lista y testimonios debajo
 export default function Confianza() {
   const { t, idioma } = useLang()
-  const empresas = t.trayectoria.puestos.map((p) => p.empresa)
-  const cinta = [...empresas, ...STACK]
+  const cinta = STACK
   const lista = testimonios.length ? testimonios : import.meta.env.DEV ? [null, null, null] : []
 
   return (
@@ -19,7 +19,7 @@ export default function Confianza() {
         <em>{t.estudio.confianza.cursiva}</em> {t.estudio.confianza.despues}
       </h2>
 
-      <div className="cinta" aria-label={t.trayectoria.titulo}>
+      <div className="cinta" aria-label="Stack">
         <ul className="cinta-pista">
           {[...cinta, ...cinta].map((nombre, i) => (
             <li key={i} aria-hidden={i >= cinta.length}>

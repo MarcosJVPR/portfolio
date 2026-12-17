@@ -27,8 +27,8 @@ export default {
     sinSonido: 'Enter without sound',
     saltar: 'Skip intro',
     cargando: 'Loading',
-    lema: 'A site that feels handmade. Code that holds up under real traffic. That is what you are after.',
-    pieHero: 'CODE WITH JUDGEMENT · MADRID',
+    lema: "Don't focus on making important things for others. Focus on making others an important thing for you.",
+    pieHero: 'ACHIEVEMENTS',
     notificaciones: [
       { quien: 'Laura', hora: 'now', texto: "Isn't he the guy who made Lente Democrática?" },
       { quien: 'Dani', hora: '1 min ago', texto: "Wasn't he working with City Voice?" },
@@ -65,15 +65,15 @@ export default {
     ctaCv: 'Download CV',
     disponibilidad: 'Open to fullstack roles in Madrid or remote',
     marcadores: [
-      { cifra: '−25%', texto: 'load time on what I put in production' },
-      { cifra: '3+', texto: 'years shipping for the web' },
-      { cifra: '2', texto: 'working languages, Spanish and English' }
+      { cifra: '−25%', texto: 'load time' },
+      { cifra: '3+', texto: 'years shipping' },
+      { cifra: '2', texto: 'languages' }
     ]
   },
   proyectos: {
     titulo: 'Some projects I brought to life',
     entrada:
-      'Open any of them. Underneath, the decision that took the most thinking.',
+      'Open them. It\'s fun.',
     verSitio: 'Open the site',
     verCodigo: 'Read the code',
     destacado: 'Lead project',
@@ -200,7 +200,7 @@ export default {
     pie: 'Built with React, Vite and Three.js. No templates.'
   },
   pie: {
-    lema: 'Fullstack developer in Madrid. Available for new work.',
+    lema: 'Fullstack developer in Madrid. Available.',
     navegacion: 'Sections',
     contactoTitulo: 'Contact',
     hecho: 'Hand-built with React, Vite, Tailwind and Three.js. No templates, no third-party components.',

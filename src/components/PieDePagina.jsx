@@ -67,8 +67,6 @@ export default function PieDePagina() {
       </div>
 
       <div className="envoltura pie-inferior">
-        <p>{t.pie.hecho}</p>
-        <p>{t.pie.privacidad}</p>
         <p className="pie-derechos">
           <span aria-hidden="true">© </span>
           {new Date().getFullYear()} {t.pie.derechos}

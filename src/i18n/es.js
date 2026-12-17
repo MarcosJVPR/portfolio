@@ -27,8 +27,8 @@ export default {
     sinSonido: 'Entrar sin sonido',
     saltar: 'Saltar intro',
     cargando: 'Cargando',
-    lema: 'Una web que se nota hecha a mano. Código que aguanta tráfico real. Eso es lo que buscas.',
-    pieHero: 'CÓDIGO CON CRITERIO · MADRID',
+    lema: 'No te centres en hacer cosas importantes para los demás. Céntrate en que los demás sean lo importante para ti.',
+    pieHero: 'LOGROS',
     notificaciones: [
       { quien: 'Laura', hora: 'ahora', texto: '¿Este no es el que hizo Lente Democrática?' },
       { quien: 'Dani', hora: 'hace 1 min', texto: '¿No estaba trabajando con City Voice?' },
@@ -65,15 +65,15 @@ export default {
     ctaCv: 'Descargar CV',
     disponibilidad: 'Disponible para posiciones fullstack en Madrid o en remoto',
     marcadores: [
-      { cifra: '−25%', texto: 'de tiempo de carga en lo que pongo en producción' },
-      { cifra: '3+', texto: 'años construyendo para la web' },
-      { cifra: '2', texto: 'idiomas de trabajo, español e inglés' }
+      { cifra: '−25%', texto: 'tiempo de carga' },
+      { cifra: '3+', texto: 'años en producción' },
+      { cifra: '2', texto: 'idiomas' }
     ]
   },
   proyectos: {
     titulo: 'Algunos proyectos a los que he dado vida',
     entrada:
-      'Ábrelos. Debajo, la decisión que más me costó.',
+      'Ábrelos. Es divertido.',
     verSitio: 'Abrir el sitio',
     verCodigo: 'Ver el código',
     destacado: 'Proyecto principal',
@@ -202,7 +202,7 @@ export default {
     pie: 'Hecho con React, Vite y Three.js. Sin plantillas.'
   },
   pie: {
-    lema: 'Fullstack developer en Madrid. Disponible para nuevos proyectos.',
+    lema: 'Fullstack developer en Madrid. Disponible.',
     navegacion: 'Secciones',
     contactoTitulo: 'Contacto',
     hecho: 'Hecho a mano con React, Vite, Tailwind y Three.js. Sin plantillas ni componentes de terceros.',
