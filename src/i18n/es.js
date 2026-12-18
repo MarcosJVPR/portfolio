@@ -65,7 +65,7 @@ export default {
     ctaCv: 'Descargar CV',
     disponibilidad: 'Disponible para posiciones fullstack en Madrid o en remoto',
     marcadores: [
-      { cifra: '−25%', texto: 'tiempo de carga' },
+      { cifra: '6s→2s', texto: 'tiempo de carga' },
       { cifra: '3+', texto: 'años en producción' },
       { cifra: '2', texto: 'idiomas' }
     ]
@@ -137,20 +137,20 @@ export default {
     puestos: [
       {
         empresa: 'City Voice',
-        puesto: 'Fullstack Developer y Coordinador',
+        puesto: 'Fullstack Developer',
         periodo: '06/2025 — hoy',
         lugar: 'Madrid',
         resumen:
-          'Desarrollo de funcionalidades con React, TypeScript y Tailwind, con una reducción del 25% en los tiempos de carga. Coordino el flujo entre diseño y desarrollo.',
+          'Funcionalidades en React y TypeScript para un cliente. Tiempo de carga de 6 s a 2 s.',
         stack: ['React', 'TypeScript', 'Tailwind']
       },
       {
         empresa: 'Zero Latency Madrid',
-        puesto: 'Software Engineer · Backend y Automatización',
+        puesto: 'Center Manager y Operaciones Técnicas',
         periodo: '03/2024 — 05/2025',
         lugar: 'Madrid',
         resumen:
-          'Scripts propios de automatización en Python y Bash para la infraestructura de red, con un 30% menos de tiempo de inactividad. Administración de servidores y redes VR de alta concurrencia con 99%+ de disponibilidad.',
+          'Mantuve los servidores VR activos con más del 99% de disponibilidad. Automatización en Python que redujo las caídas un 30%.',
         stack: ['Python', 'Bash', 'Linux', 'Redes']
       },
       {
@@ -159,7 +159,7 @@ export default {
         periodo: '07/2023 — 02/2024',
         lugar: 'Madrid',
         resumen:
-          'Aplicaciones de cara a cliente con integraciones propias para automatizar el procesamiento de leads y la sincronización de datos en tiempo real. Mejora del 35% en visibilidad de búsqueda.',
+          'Hice la web de la clínica con JavaScript y APIs REST. Visibilidad orgánica en buscadores +35%.',
         stack: ['JavaScript', 'REST', 'SEO técnico']
       },
       {
@@ -168,14 +168,14 @@ export default {
         periodo: '01/2023 — 06/2023',
         lugar: 'Remoto',
         resumen:
-          'Componentes de interfaz modulares y optimización de consultas a base de datos, con un 20% de mejora en la velocidad de renderizado.',
-        stack: ['JavaScript', 'CSS', 'SQL']
+          'Plataforma en React para turnos, materiales y proveedores, con un renderizado un 20% más rápido.',
+        stack: ['React', 'JavaScript', 'SQL']
       }
     ],
     formacion: [
       {
         centro: '4Geeks Academy',
-        titulo: 'Full-Stack Developer, 400+ horas intensivas',
+        titulo: 'Full-Stack Developer',
         periodo: '2024',
         lugar: 'Madrid'
       },
@@ -184,6 +184,18 @@ export default {
         titulo: 'Máster en Marketing y Branding',
         periodo: '2022 — 2024',
         lugar: 'Bogotá y Madrid'
+      },
+      {
+        centro: 'Uneweb · Instituto de Comunicación Web',
+        titulo: 'Diplomado en Programación Web Full Stack',
+        periodo: '2020',
+        lugar: 'Caracas'
+      },
+      {
+        centro: 'Universidad Católica Andrés Bello',
+        titulo: 'Licenciatura en Comunicación Social',
+        periodo: '2014 — 2020',
+        lugar: 'Caracas'
       }
     ]
   },
