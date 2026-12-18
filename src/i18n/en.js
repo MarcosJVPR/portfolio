@@ -20,7 +20,7 @@ export default {
     cvEtiqueta: 'Download CV as PDF',
     escribeme: 'Email me'
   },
-  sello: 'CODE WITH JUDGEMENT * MARCOS PÉREZ * ',
+  sello: 'ACHIEVEMENTS * MARCOS PÉREZ * ',
   estudio: {
     entrar: 'Enter',
     conSonido: 'with sound',
@@ -65,7 +65,7 @@ export default {
     ctaCv: 'Download CV',
     disponibilidad: 'Open to fullstack roles in Madrid or remote',
     marcadores: [
-      { cifra: '−25%', texto: 'load time' },
+      { cifra: '6s→2s', texto: 'load time' },
       { cifra: '3+', texto: 'years shipping' },
       { cifra: '2', texto: 'languages' }
     ]
@@ -136,20 +136,20 @@ export default {
     puestos: [
       {
         empresa: 'City Voice',
-        puesto: 'Fullstack Developer and Coordinator',
+        puesto: 'Fullstack Developer',
         periodo: '06/2025 — present',
         lugar: 'Madrid',
         resumen:
-          'Shipping features with React, TypeScript and Tailwind, cutting page load times by 25%. I coordinate the handoff between design and development.',
+          'React and TypeScript features for a client. Load time down from 6 s to 2 s.',
         stack: ['React', 'TypeScript', 'Tailwind']
       },
       {
         empresa: 'Zero Latency Madrid',
-        puesto: 'Software Engineer · Backend and Automation',
+        puesto: 'Center Manager and Technical Operations',
         periodo: '03/2024 — 05/2025',
         lugar: 'Madrid',
         resumen:
-          'Custom automation in Python and Bash for network infrastructure, cutting operational downtime by 30%. Server administration and high-concurrency VR networks at 99%+ uptime.',
+          'Kept the VR servers live at 99%+ uptime. Python automation cut downtime by 30%.',
         stack: ['Python', 'Bash', 'Linux', 'Networking']
       },
       {
@@ -158,7 +158,7 @@ export default {
         periodo: '07/2023 — 02/2024',
         lugar: 'Madrid',
         resumen:
-          'Client-facing applications with custom integrations to automate lead processing and real-time data sync. Search visibility up 35%.',
+          'Built the clinic\u2019s website with JavaScript and REST APIs. Organic search visibility up 35%.',
         stack: ['JavaScript', 'REST', 'Technical SEO']
       },
       {
@@ -166,14 +166,14 @@ export default {
         puesto: 'Frontend Developer',
         periodo: '01/2023 — 06/2023',
         lugar: 'Remote',
-        resumen: 'Modular UI components and database query optimisation, with a 20% gain in rendering speed.',
-        stack: ['JavaScript', 'CSS', 'SQL']
+        resumen: 'A React platform for shifts, materials and suppliers, with 20% faster rendering.',
+        stack: ['React', 'JavaScript', 'SQL']
       }
     ],
     formacion: [
       {
         centro: '4Geeks Academy',
-        titulo: 'Full-Stack Developer, 400+ intensive hours',
+        titulo: 'Full-Stack Developer',
         periodo: '2024',
         lugar: 'Madrid'
       },
@@ -182,6 +182,18 @@ export default {
         titulo: 'Master\u2019s in Marketing and Branding',
         periodo: '2022 — 2024',
         lugar: 'Bogotá and Madrid'
+      },
+      {
+        centro: 'Uneweb · Instituto de Comunicación Web',
+        titulo: 'Diploma in Full Stack Web Programming',
+        periodo: '2020',
+        lugar: 'Caracas'
+      },
+      {
+        centro: 'Universidad Católica Andrés Bello',
+        titulo: 'Degree in Social Communication',
+        periodo: '2014 — 2020',
+        lugar: 'Caracas'
       }
     ]
   },

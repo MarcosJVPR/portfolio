@@ -153,7 +153,7 @@ export default function Intro({ alEntrar }) {
         {t.estudio.saltar}
       </button>
       <p className="intro-marca" aria-hidden="true">
-        marcos<span>*</span>pérez
+        marcos pérez
       </p>
     </div>
   )

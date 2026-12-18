@@ -29,11 +29,6 @@ body::before {
   display: none;
 }
 
-.asterisco {
-  font-weight: 300;
-  vertical-align: 0.35em;
-  font-size: 0.6em;
-}
 
 em,
 .cursiva {
@@ -756,6 +751,8 @@ em,
 .sello-logo {
   width: 32%;
   height: auto;
+  /* El logo es dorado: en negro sobre el amarillo del sello */
+  filter: brightness(0);
 }
 .cierre-sello {
   position: absolute;
@@ -813,6 +810,10 @@ main#contenido > :not(section) {
   max-width: none;
   white-space: nowrap;
 }
-.asterisco {
-  margin-inline: -0.06em;
+
+/* En el cierre la foto ocupa el centro del sello: el logo va encima de ella */
+.cierre-sello .sello-logo {
+  align-self: start;
+  margin-top: 13%;
+  width: 15%;
 }
