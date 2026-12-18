@@ -20,7 +20,7 @@ export default {
     cvEtiqueta: 'Descargar CV en PDF',
     escribeme: 'Escríbeme'
   },
-  sello: 'CÓDIGO CON CRITERIO * MARCOS PÉREZ * ',
+  sello: 'LOGROS * MARCOS PÉREZ * ',
   estudio: {
     entrar: 'Entrar',
     conSonido: 'con sonido',

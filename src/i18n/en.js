@@ -20,7 +20,7 @@ export default {
     cvEtiqueta: 'Download CV as PDF',
     escribeme: 'Email me'
   },
-  sello: 'CODE WITH JUDGEMENT * MARCOS PÉREZ * ',
+  sello: 'ACHIEVEMENTS * MARCOS PÉREZ * ',
   estudio: {
     entrar: 'Enter',
     conSonido: 'with sound',
