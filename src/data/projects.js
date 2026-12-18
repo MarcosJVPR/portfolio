@@ -54,7 +54,7 @@ export const proyectos = [
     slug: 'zolarium',
     nombre: 'Zolarium',
     url: 'https://zolariumapp.com',
-    repo: 'https://github.com/MarcosJVPR/Zolarium',
+    repo: null,
     destacado: false,
     acento: 'var(--color-cielo)',
     imagen: '/projects/zolarium.webp',
