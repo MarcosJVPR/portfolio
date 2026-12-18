@@ -751,6 +751,8 @@ em,
 .sello-logo {
   width: 32%;
   height: auto;
+  /* El logo es dorado: en negro sobre el amarillo del sello */
+  filter: brightness(0);
 }
 .cierre-sello {
   position: absolute;
@@ -807,4 +809,11 @@ main#contenido > :not(section) {
   display: inline;
   max-width: none;
   white-space: nowrap;
+}
+
+/* En el cierre la foto ocupa el centro del sello: el logo va encima de ella */
+.cierre-sello .sello-logo {
+  align-self: start;
+  margin-top: 13%;
+  width: 15%;
 }

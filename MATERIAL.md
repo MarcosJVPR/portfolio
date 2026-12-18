@@ -9,7 +9,8 @@ tocar código (rutas en `src/data/medios.js`). Mientras falte, se ve el respaldo
 |---|---|---|
 | `public/video/hero.mp4` | Vídeo de fondo de la portada (lo primero que se ve) | 10–20 s en bucle, 1920×1080 horizontal, H.264, < 8 MB. Que el final enlace con el principio. |
 | `public/video/hero-poster.jpg` | Un fotograma del vídeo, se ve mientras carga | 1920×1080, JPG calidad 80, < 250 KB |
-| `public/material/logo.svg` | Tu logo, va dentro del sello amarillo giratorio | SVG de un solo color, cuadrado, sin texto pequeño. Exporta "Logo MP" o "Logo Z" desde Illustrator. |
+
+El logo ya está (`public/material/logo.svg`, vectorizado de tu dibujo).
 
 El vídeo puede tener sonido: la portada trae botón para activarlo (empieza en silencio).
 
