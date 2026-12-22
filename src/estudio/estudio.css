@@ -817,3 +817,36 @@ main#contenido > :not(section) {
   margin-top: 13%;
   width: 15%;
 }
+
+/* Fichas de proyecto: los colores de papel y tinta pasan a su versión oscura */
+.ficha {
+  --color-papel: var(--negro-2);
+  --color-tinta: var(--claro);
+  --color-tinta-suave: #b5b2ab;
+  --color-musgo: #8fc07a;
+  --color-cobre: #e08a52;
+  --borde-tinta: rgb(242 240 234 / 0.16);
+}
+.ficha .papel {
+  background: var(--negro-2);
+  box-shadow: none;
+}
+.ficha .papel::after {
+  display: none;
+}
+.ficha .etiqueta-stack {
+  background: transparent;
+}
+.ficha .subrayado-sol {
+  background-image: none;
+}
+.ficha .boton-solido {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--negro);
+  box-shadow: none;
+}
+.ficha .diagrama rect {
+  fill: var(--negro-2);
+  stroke: rgb(242 240 234 / 0.35);
+}

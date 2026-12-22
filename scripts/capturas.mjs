@@ -47,6 +47,16 @@ const objetivos = [
     ]
   },
   {
+    id: 'iaranavi',
+    base: 'https://iaranavi.vercel.app',
+    tomas: [
+      { nombre: 'iaranavi', ruta: '/', desplazamiento: 0, espera: 5000 },
+      { nombre: 'iaranavi-1', ruta: '/#huehanna', desplazamiento: 0, espera: 5000 },
+      { nombre: 'iaranavi-2', ruta: '/#leyenda', desplazamiento: 2600, espera: 5000 },
+      { nombre: 'iaranavi-3', ruta: '/#leyenda', desplazamiento: 4400, espera: 3000 }
+    ]
+  },
+  {
     id: 'travel',
     base: 'https://travel-to-spain.vercel.app',
     tomas: [

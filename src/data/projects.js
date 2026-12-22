@@ -50,6 +50,54 @@ export const proyectos = [
     }
   },
   {
+    id: 'iaranavi',
+    slug: 'iaranavi',
+    nombre: 'Iaranavi',
+    url: 'https://iaranavi.vercel.app',
+    repo: null,
+    destacado: false,
+    acento: 'var(--color-cobre)',
+    imagen: '/projects/iaranavi.webp',
+    capturas: ['/projects/iaranavi-1.webp', '/projects/iaranavi-2.webp', '/projects/iaranavi-3.webp'],
+    stack: ['JavaScript', 'CSS', 'SVG'],
+    es: {
+      tagline: 'Mi marca de moda de lujo. 150 piezas numeradas.',
+      descripcion:
+        'Prototipo de la web de Iaranavi, la marca de lujo que estoy preparando. Tiene portada, ficha de producto, una leyenda que se cuenta al hacer scroll y la historia de la casa, en español e inglés.',
+      rol: 'Marca, diseño y front completo.',
+      metricaCifra: '0',
+      metricaTexto: 'librerías: animaciones, navegación e idiomas en JavaScript y CSS propios.',
+      porQue:
+        'Iaranavi es una marca propia que todavía no ha salido. Quería tener la web navegable antes que la ropa, para decidir el tono, la ficha de producto y la preventa. Los vídeos, la fecha y el contador de reservas son provisionales.',
+      arquitectura: [
+        'Una sola página HTML sin compilación, con cuatro vistas que cambian según el hash de la URL.',
+        'Escenas fijas que avanzan con el scroll: el progreso se calcula en JavaScript y se pasa al CSS como variable.',
+        'El jersey, el tejido, el huevo y el mapa están dibujados en SVG, sin fotos, mientras llega el material real.',
+        'Español e inglés en la misma página, con el idioma guardado, y animaciones reducidas para quien lo pide en su sistema.'
+      ],
+      aprendido:
+        'Que en una web de lujo cuenta tanto lo que quitas como lo que pones: poco texto, mucho espacio y movimiento lento.'
+    },
+    en: {
+      tagline: 'My luxury fashion brand. 150 numbered pieces.',
+      descripcion:
+        'A prototype of the site for Iaranavi, the luxury brand I am getting ready to launch. It has a home page, a product page, a legend told as you scroll and the story of the house, in English and Spanish.',
+      rol: 'Brand, design and the entire frontend.',
+      metricaCifra: '0',
+      metricaTexto: 'libraries: animation, navigation and languages in my own JavaScript and CSS.',
+      porQue:
+        'Iaranavi is my own brand and it has not launched yet. I wanted a site you could click through before the clothes arrived, to settle the tone, the product page and the presale. The films, the date and the reservation counter are placeholders.',
+      arquitectura: [
+        'A single HTML page with no build step, and four views that switch on the URL hash.',
+        'Pinned scenes that move with the scroll: JavaScript works out the progress and hands it to CSS as a variable.',
+        'The sweater, the knit, the egg and the map are drawn in SVG, with no photos, until the real material arrives.',
+        'English and Spanish on the same page, with the choice remembered, and reduced motion for anyone who asks for it in their system.'
+      ],
+      aprendido:
+        'That on a luxury site what you take out counts as much as what you put in: little text, plenty of space and slow movement.'
+    }
+  },
+  {
     id: 'zolarium',
     slug: 'zolarium',
     nombre: 'Zolarium',
