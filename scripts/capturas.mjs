@@ -50,10 +50,10 @@ const objetivos = [
     id: 'iaranavi',
     base: 'https://iaranavi.vercel.app',
     tomas: [
-      { nombre: 'iaranavi', ruta: '/', desplazamiento: 0, espera: 5000 },
-      { nombre: 'iaranavi-1', ruta: '/#huehanna', desplazamiento: 0, espera: 5000 },
-      { nombre: 'iaranavi-2', ruta: '/#leyenda', desplazamiento: 2600, espera: 5000 },
-      { nombre: 'iaranavi-3', ruta: '/#leyenda', desplazamiento: 4400, espera: 3000 }
+      { nombre: 'iaranavi-web', ruta: '/', desplazamiento: 0, espera: 5000 },
+      { nombre: 'iaranavi-web-1', ruta: '/huehanna', desplazamiento: 0, espera: 5000 },
+      { nombre: 'iaranavi-web-2', ruta: '/leyenda', desplazamiento: 5000, espera: 5000 },
+      { nombre: 'iaranavi-web-3', ruta: '/casa', desplazamiento: 1500, espera: 5000 }
     ]
   },
   {
@@ -134,7 +134,7 @@ async function capturar(navegador, objetivo) {
 
 async function principal() {
   await mkdir(SALIDA, { recursive: true })
-  const navegador = await chromium.launch()
+  const navegador = await chromium.launch({ channel: process.env.NAVEGADOR || undefined })
   const pendientes = soloEstos.length > 0 ? objetivos.filter((o) => soloEstos.includes(o.id)) : objetivos
 
   for (const objetivo of pendientes) {
