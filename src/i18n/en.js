@@ -109,7 +109,7 @@ export default {
   },
   noEncontrado: {
     titulo: 'This page does not exist',
-    entrada: 'The link is broken or the page moved. All four projects are still on the home page.',
+    entrada: 'The link is broken or the page moved. All the projects are still on the home page.',
     volver: 'Go to the home page'
   },
   sobre: {

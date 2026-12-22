@@ -154,6 +154,33 @@ export const diagramas = {
     }
   ],
 
+  iaranavi: [
+    {
+      titulo: { es: 'Entrada', en: 'Input' },
+      tipo: 'fuente',
+      nodos: [
+        { etiqueta: 'Scroll', detalle: { es: 'progreso de cada escena', en: 'progress of each scene' } },
+        { etiqueta: { es: 'Hash de la URL', en: 'URL hash' }, detalle: { es: 'elige la vista', en: 'picks the view' } }
+      ]
+    },
+    {
+      titulo: 'JavaScript',
+      tipo: 'proceso',
+      nodos: [
+        { etiqueta: { es: 'Motor de escenas', en: 'Scene engine' }, detalle: { es: 'pasa el avance al CSS', en: 'hands progress to CSS' } },
+        { etiqueta: { es: 'Idiomas', en: 'Languages' }, detalle: { es: 'español e inglés', en: 'English and Spanish' } }
+      ]
+    },
+    {
+      titulo: { es: 'Vista', en: 'View' },
+      tipo: 'cliente',
+      nodos: [
+        { etiqueta: 'SVG', detalle: { es: 'jersey, tejido, huevo y mapa', en: 'sweater, knit, egg and map' } },
+        { etiqueta: 'CSS', detalle: { es: 'transiciones y animación', en: 'transitions and animation' } }
+      ]
+    }
+  ],
+
   'travel-to-spain': [
     {
       titulo: { es: 'Dato público', en: 'Public data' },

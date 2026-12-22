@@ -27,7 +27,7 @@ export default function ProyectoDetalle() {
   const diagrama = diagramaDeProyecto(proyecto.slug)
 
   return (
-    <article>
+    <article className="ficha">
       <header className="relative overflow-hidden pt-32 pb-16">
         <div
           className="acuarela absolute inset-0"

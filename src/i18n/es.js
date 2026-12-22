@@ -110,7 +110,7 @@ export default {
   },
   noEncontrado: {
     titulo: 'Esta página no existe',
-    entrada: 'El enlace está roto o la página cambió de sitio. Los cuatro proyectos siguen en la portada.',
+    entrada: 'El enlace está roto o la página cambió de sitio. Todos los proyectos siguen en la portada.',
     volver: 'Ir a la portada'
   },
   sobre: {
