@@ -14,7 +14,6 @@ export default function PieDePagina() {
 
   const secciones = [
     { id: 'proyectos', texto: t.nav.proyectos },
-    { id: 'casos', texto: t.nav.casos },
     { id: 'trayectoria', texto: t.nav.trayectoria },
     { id: 'sobre', texto: t.nav.sobre },
     { id: 'contacto', texto: t.nav.contacto }

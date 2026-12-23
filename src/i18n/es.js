@@ -3,7 +3,7 @@ export default {
   meta: {
     titulo: 'Marcos Pérez · Fullstack Developer',
     descripcion:
-      'Fullstack developer en Madrid. React, TypeScript, Node y Python. Transparencia parlamentaria con datos abiertos, apps publicadas y sistemas de IA con fuentes verificables.'
+      'Fullstack developer en Madrid. React, TypeScript, Node y Python. Transparencia parlamentaria con datos abiertos, apps offline y sistemas de IA con fuentes verificables.'
   },
   saltar: 'Saltar al contenido',
   nav: {
@@ -41,7 +41,7 @@ export default {
     seguir: 'Seguir',
     manifiesto: [
       ['Ya sabes la ', '*diferencia.*', ' Entre una web que funciona y una que se recuerda.'],
-      ['Convierto datos abiertos, documentos y procesos lentos en productos que la gente usa de verdad: votaciones del Congreso en lenguaje llano, asistentes que citan su fuente, apps que llegan a la tienda.'],
+      ['Convierto datos abiertos, documentos y procesos lentos en productos que la gente usa de verdad: votaciones del Congreso en lenguaje llano, asistentes que citan su fuente, apps que funcionan sin conexión.'],
       ['No me quedo en la demo. Mido, pruebo, despliego y vuelvo a medir. Si algo no aguanta tráfico real, no está terminado.'],
       ['Eso es lo que buscas. Alguien que deja el sitio mejor de lo que lo encontró.']
     ],
@@ -119,30 +119,30 @@ export default {
     retratoAlt: 'Retrato de Marcos Pérez',
     parrafos: [
       'Estudié un máster en Marketing y Branding antes de hacer un bootcamp intensivo de 400 horas, y esa mezcla se nota en cómo trabajo: me importa que la consulta sea rápida y me importa igual que la persona al otro lado entienda lo que está viendo.',
-      'Ahora soy fullstack developer y coordinador en City Voice. Antes administré la infraestructura de red y los servidores de alta concurrencia de Zero Latency Madrid, donde aprendí que un servidor caído a las ocho de la tarde no acepta explicaciones largas.',
+      'Hasta diciembre de 2026 fui fullstack developer y coordinador en City Voice. Antes administré la infraestructura de red y los servidores de alta concurrencia de Zero Latency Madrid, donde aprendí que un servidor caído a las ocho de la tarde no acepta explicaciones largas.',
       'Busco un equipo donde el producto le importe a alguien. Si estás construyendo algo que la gente usa de verdad, hablemos.'
     ],
     habilidadesTitulo: 'Con lo que trabajo',
     habilidades: [
       { grupo: 'Frontend', items: 'React, TypeScript, Vite, Tailwind, Framer Motion, Vue 3, Redux', donde: 'Lente Democrática y este sitio' },
       { grupo: 'Backend y datos', items: 'Node.js, Python, Flask, PostgreSQL, Supabase, MongoDB, SQL, REST', donde: 'Lente Democrática y PYME Copilot' },
+      { grupo: 'IA', items: 'API de LLM (Gemini), RAG, embeddings, pgvector, funciones serverless', donde: 'PYME Copilot' },
       { grupo: 'Infraestructura', items: 'Vercel, Docker, Azure CI/CD, Git, GitHub, Bash, Agile/Scrum', donde: 'Zero Latency y Zolarium' },
-      { grupo: 'También he tocado', items: 'Java con JUnit, Three.js y shaders GLSL, Vitest y Testing Library', donde: 'Three.js y GLSL en el héroe de este sitio' }
+      { grupo: 'También he tocado', items: 'Java con JUnit, Three.js y shaders GLSL, Vitest y Testing Library', donde: 'Three.js en el visor 360° de Iaranavi' }
     ]
   },
   trayectoria: {
     titulo: 'Dónde he trabajado',
-    entrada: 'Tres años y medio en cuatro equipos, del frontend puro a la infraestructura de red.',
-    actual: 'Actual',
+    entrada: 'Más de tres años en cuatro equipos, del frontend puro a la infraestructura de red.',
     formacionTitulo: 'Formación',
     puestos: [
       {
         empresa: 'City Voice',
-        puesto: 'Fullstack Developer',
-        periodo: '06/2025 — hoy',
+        puesto: 'Fullstack Developer y Coordinador',
+        periodo: '06/2025 — 12/2026',
         lugar: 'Madrid',
         resumen:
-          'Funcionalidades en React y TypeScript para un cliente. Tiempo de carga de 6 s a 2 s.',
+          'Funcionalidades en React y TypeScript para un cliente. Tiempo de carga de 6 s a 2 s. Coordiné horarios y recursos del equipo.',
         stack: ['React', 'TypeScript', 'Tailwind']
       },
       {
@@ -181,10 +181,22 @@ export default {
         lugar: 'Madrid'
       },
       {
-        centro: 'Universidad del Rosario · UCM',
-        titulo: 'Máster en Marketing y Branding',
-        periodo: '2022 — 2024',
-        lugar: 'Bogotá y Madrid'
+        centro: 'Universidad Complutense de Madrid',
+        titulo: 'Máster en Gestión y Creación de Marcas',
+        periodo: '2023 — 2024',
+        lugar: 'Madrid'
+      },
+      {
+        centro: 'EADA Business School',
+        titulo: 'Máster en Liderazgo e Innovación',
+        periodo: '2023',
+        lugar: ''
+      },
+      {
+        centro: 'Universidad del Rosario',
+        titulo: 'Máster en Marketing',
+        periodo: '2022 — 2023',
+        lugar: 'Bogotá'
       },
       {
         centro: 'Uneweb · Instituto de Comunicación Web',

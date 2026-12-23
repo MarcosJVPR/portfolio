@@ -75,7 +75,7 @@ export const diagramas = {
           etiqueta: { es: 'Service worker propio', en: 'Own service worker' },
           detalle: { es: 'sin librería de caché', en: 'no caching library' }
         },
-        { etiqueta: 'TWA', detalle: { es: 'empaquetada para Google Play', en: 'packaged for Google Play' } }
+        { etiqueta: 'TWA', detalle: { es: 'empaquetada para Android', en: 'packaged for Android' } }
       ]
     },
     {
