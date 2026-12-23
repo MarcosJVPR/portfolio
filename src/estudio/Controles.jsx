@@ -1,7 +1,7 @@
 import { useLang } from '../i18n/LanguageContext'
 import { cambiarMedio, useMedio } from './medioEstado'
 
-// Mando fijo abajo a la derecha: sonido y pausa del vídeo de portada
+// Mando fijo abajo a la derecha: sonido, y pausa de la música y el vídeo
 export default function Controles() {
   const { t } = useLang()
   const { sonido, pausado } = useMedio()

@@ -6,10 +6,10 @@ import { useMedio } from '../estudio/medioEstado'
 import Notificaciones from '../estudio/Notificaciones'
 import { useAnimacion, gsap } from '../estudio/motor'
 
-// Vídeo a pantalla completa. Mientras falte el fichero se ve el póster.
+// Vídeo a pantalla completa, siempre mudo: el sonido lo pone Musica.jsx. Mientras falte el fichero se ve el póster.
 function VideoFondo() {
   const reducido = useReducedMotion()
-  const { sonido, pausado } = useMedio()
+  const { pausado } = useMedio()
   const [poster, setPoster] = useState(medios.hero.poster)
   const [roto, setRoto] = useState(false)
   const video = useRef(null)
@@ -17,10 +17,9 @@ function VideoFondo() {
   useEffect(() => {
     const v = video.current
     if (!v) return
-    v.muted = !sonido
     if (pausado) v.pause()
     else Promise.resolve(v.play?.()).catch(() => {})
-  }, [sonido, pausado])
+  }, [pausado])
 
   return (
     <>

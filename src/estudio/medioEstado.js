@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-// Estado compartido del vídeo de portada: sonido y pausa
+// Estado compartido de la portada: sonido (música) y pausa (música y vídeo)
 let estado = { sonido: false, pausado: false }
 const oyentes = new Set()
 

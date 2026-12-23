@@ -12,7 +12,8 @@ tocar código (rutas en `src/data/medios.js`). Mientras falte, se ve el respaldo
 
 El logo ya está (`public/material/logo.svg`, vectorizado de tu dibujo).
 
-El vídeo puede tener sonido: la portada trae botón para activarlo (empieza en silencio).
+La música ya está (`public/material/musica.mp3`). Suena al entrar con sonido o con el
+botón de la portada. El vídeo va siempre mudo.
 
 ### Qué grabar para el vídeo de portada
 
