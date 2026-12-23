@@ -160,11 +160,11 @@ export const diagramas = {
       tipo: 'fuente',
       nodos: [
         { etiqueta: 'Scroll', detalle: { es: 'progreso de cada escena', en: 'progress of each scene' } },
-        { etiqueta: { es: 'Hash de la URL', en: 'URL hash' }, detalle: { es: 'elige la vista', en: 'picks the view' } }
+        { etiqueta: { es: 'Contenido', en: 'Content' }, detalle: { es: 'producto, mapa y vídeos', en: 'product, map and films' } }
       ]
     },
     {
-      titulo: 'JavaScript',
+      titulo: 'Next.js + React',
       tipo: 'proceso',
       nodos: [
         { etiqueta: { es: 'Motor de escenas', en: 'Scene engine' }, detalle: { es: 'pasa el avance al CSS', en: 'hands progress to CSS' } },
@@ -175,7 +175,7 @@ export const diagramas = {
       titulo: { es: 'Vista', en: 'View' },
       tipo: 'cliente',
       nodos: [
-        { etiqueta: 'SVG', detalle: { es: 'jersey, tejido, huevo y mapa', en: 'sweater, knit, egg and map' } },
+        { etiqueta: 'Three.js', detalle: { es: 'jersey en 360°', en: 'sweater in 360°' } },
         { etiqueta: 'CSS', detalle: { es: 'transiciones y animación', en: 'transitions and animation' } }
       ]
     }
