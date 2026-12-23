@@ -25,11 +25,7 @@ export default function DatosEstructurados() {
       },
       sameAs: t.contacto.enlaces.map((enlace) => enlace.url),
       knowsLanguage: ['es', 'en'],
-      knowsAbout: t.sobre.habilidades.flatMap((bloque) => bloque.items.split(', ')),
-      worksFor: {
-        '@type': 'Organization',
-        name: t.trayectoria.puestos[0].empresa
-      }
+      knowsAbout: t.sobre.habilidades.flatMap((bloque) => bloque.items.split(', '))
     }
 
     let etiqueta = document.getElementById(ID)

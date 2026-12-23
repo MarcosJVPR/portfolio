@@ -32,7 +32,7 @@ export default function Trayectoria() {
         <div className='trayectoria-rejilla'>
           <div>
             <ol className='trayectoria'>
-              {t.trayectoria.puestos.map((puesto, indice) => (
+              {t.trayectoria.puestos.map((puesto) => (
                 <li key={puesto.empresa} className='trayectoria-fila'>
                   <span className='trayectoria-nodo' aria-hidden='true'>
                     <Hoja />
@@ -41,11 +41,6 @@ export default function Trayectoria() {
                   <div className='trayectoria-cuerpo'>
                     <p className='trayectoria-periodo'>
                       {puesto.periodo}
-                      {indice === 0 && (
-                        <span className='trayectoria-actual'>
-                          {t.trayectoria.actual}
-                        </span>
-                      )}
                     </p>
 
                     <h3 className='trayectoria-puesto'>{puesto.puesto}</h3>
@@ -89,8 +84,12 @@ export default function Trayectoria() {
               <p className='trayectoria-estudio-titulo'>{estudio.titulo}</p>
               <p className='trayectoria-empresa'>
                 {estudio.centro}
-                <span aria-hidden='true'> · </span>
-                <span className='trayectoria-lugar'>{estudio.lugar}</span>
+                {estudio.lugar && (
+                  <>
+                    <span aria-hidden='true'> · </span>
+                    <span className='trayectoria-lugar'>{estudio.lugar}</span>
+                  </>
+                )}
               </p>
             </li>
           ))}

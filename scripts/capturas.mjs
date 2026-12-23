@@ -18,7 +18,7 @@ const selectoresCookies = [
 const objetivos = [
   {
     id: 'lente',
-    base: 'https://lente-democratica.vercel.app',
+    base: 'https://www.lentedemocratica.es',
     tomas: [
       { nombre: 'lente', ruta: '/', desplazamiento: 0 },
       { nombre: 'lente-1', ruta: '/', desplazamiento: 900 },
@@ -26,16 +26,7 @@ const objetivos = [
       { nombre: 'lente-3', ruta: '/', desplazamiento: 3000 }
     ]
   },
-  {
-    id: 'zolarium',
-    base: 'https://zolariumapp.com',
-    tomas: [
-      { nombre: 'zolarium', ruta: '/', desplazamiento: 0, espera: 2600 },
-      { nombre: 'zolarium-1', ruta: '/', desplazamiento: 800 },
-      { nombre: 'zolarium-2', ruta: '/', desplazamiento: 1700 },
-      { nombre: 'zolarium-3', ruta: '/', desplazamiento: 2600 }
-    ]
-  },
+  // Zolarium pide cuenta: sus capturas (zolarium-app*.jpg) las hace Marcos a mano
   {
     id: 'copilot',
     base: 'https://ai-for-small-businesses.vercel.app',

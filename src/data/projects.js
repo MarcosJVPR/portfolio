@@ -3,13 +3,13 @@ export const proyectos = [
     id: 'lente',
     slug: 'lente-democratica',
     nombre: 'Lente Democrática',
-    url: 'https://lente-democratica.vercel.app',
+    url: 'https://www.lentedemocratica.es',
     repo: null,
     destacado: true,
     acento: 'var(--color-cobre)',
     imagen: '/projects/lente.webp',
     capturas: ['/projects/lente-1.webp', '/projects/lente-2.webp', '/projects/lente-3.webp'],
-    stack: ['React 18', 'Vite', 'Supabase', 'Python', 'PostgreSQL'],
+    stack: ['React 18', 'TypeScript', 'Tailwind', 'Vite', 'Supabase', 'Python', 'PostgreSQL'],
     es: {
       tagline: 'Qué prometió tu partido y qué votó después.',
       descripcion:
@@ -105,14 +105,14 @@ export const proyectos = [
     repo: null,
     destacado: false,
     acento: 'var(--color-cielo)',
-    imagen: '/projects/zolarium.webp',
-    capturas: ['/projects/zolarium-1.webp', '/projects/zolarium-2.webp', '/projects/zolarium-3.webp'],
-    stack: ['React 19', 'Vite', 'Supabase', 'Leaflet', 'PWA / TWA'],
+    imagen: '/projects/zolarium-app.webp',
+    capturas: ['/projects/zolarium-app-1.webp', '/projects/zolarium-app-2.webp', '/projects/zolarium-app-3.webp'],
+    stack: ['React 19', 'Tailwind', 'Vite', 'Node.js', 'Supabase', 'Leaflet', 'PWA / TWA'],
     es: {
-      tagline: 'App de arquetipos que funciona sin conexión y está publicada en Google Play.',
+      tagline: 'App de arquetipos que funciona sin conexión. Próximamente en Google Play.',
       descripcion:
         'PWA offline-first empaquetada como aplicación Android. Motor propio de recomendación con regresión logística en línea, sistema de 48 arquetipos, test de 36 preguntas, minijuegos diarios con rachas y tarjetas compartibles generadas en canvas.',
-      rol: 'Producto completo: motor, panel de administración, seguridad y publicación.',
+      rol: 'Producto completo: motor, panel de administración y seguridad.',
       metricaCifra: '259 kB',
       metricaTexto: 'de bundle inicial, bajando desde 426 kB con code splitting por ruta.',
       porQue:
@@ -124,13 +124,13 @@ export const proyectos = [
         'Tarjetas compartibles renderizadas en canvas en el cliente, sin pasar por un servicio de imágenes.'
       ],
       aprendido:
-        'Que publicar en una tienda te obliga a tomar en serio cosas que en web puedes ir posponiendo: arranque en frío, permisos, política de privacidad y qué pasa cuando el usuario abre la app en el metro sin cobertura.'
+        'Que preparar una app para una tienda te obliga a tomar en serio cosas que en web puedes ir posponiendo: arranque en frío, permisos, política de privacidad y qué pasa cuando el usuario abre la app en el metro sin cobertura.'
     },
     en: {
-      tagline: 'An archetype app that works offline and ships on Google Play.',
+      tagline: 'An archetype app that works offline. Coming soon to Google Play.',
       descripcion:
         'An offline-first PWA packaged as an Android app. Custom recommendation engine with online logistic regression, a 48-archetype system, a 36-question test, daily mini-games with streaks, and shareable cards rendered on canvas.',
-      rol: 'Whole product: engine, admin panel, security hardening and release.',
+      rol: 'Whole product: engine, admin panel and security hardening.',
       metricaCifra: '259 kB',
       metricaTexto: 'initial bundle, down from 426 kB through route-level code splitting.',
       porQue:
@@ -142,7 +142,7 @@ export const proyectos = [
         'Shareable cards rendered on canvas client-side, with no image service in the loop.'
       ],
       aprendido:
-        'That shipping to a store forces you to take seriously what you can keep postponing on the web: cold start, permissions, privacy policy, and what happens when someone opens the app underground with no signal.'
+        'That getting an app ready for a store forces you to take seriously what you can keep postponing on the web: cold start, permissions, privacy policy, and what happens when someone opens the app underground with no signal.'
     }
   },
   {
@@ -155,7 +155,7 @@ export const proyectos = [
     acento: 'var(--color-musgo)',
     imagen: '/projects/copilot.webp',
     capturas: ['/projects/copilot-1.webp', '/projects/copilot-2.webp', '/projects/copilot-3.webp'],
-    stack: ['React', 'Vite', 'pgvector', 'Supabase', 'Serverless'],
+    stack: ['React', 'Vite', 'Gemini', 'pgvector', 'Supabase', 'Serverless'],
     es: {
       tagline: 'Sube los documentos de tu empresa y pregunta. Cada respuesta cita su fuente.',
       descripcion:
@@ -314,7 +314,7 @@ export const casos = [
       decision:
         'Dividí por ruta con carga diferida, saqué el panel de administración del bundle público por completo y dejé el motor de recomendación fuera del arranque, cargándolo cuando el usuario termina el test y no antes.',
       resultado:
-        'El bundle inicial bajó a 259 kB, el arranque en frío de la app empaquetada dejó de ser el cuello de botella, y la aplicación entró en fase de testing cerrado en Google Play con 12 probadores.'
+        'El bundle inicial bajó a 259 kB y el arranque en frío de la app empaquetada dejó de ser el cuello de botella.'
     },
     en: {
       titulo: 'From 426 kB to 259 kB without dropping features',
@@ -325,7 +325,7 @@ export const casos = [
       decision:
         'I split by route with lazy loading, pulled the admin panel out of the public bundle entirely, and kept the recommendation engine off the boot path, loading it when the user finishes the test and not before.',
       resultado:
-        'Initial bundle dropped to 259 kB, cold start on the packaged app stopped being the bottleneck, and the app entered closed testing on Google Play with 12 testers.'
+        'Initial bundle dropped to 259 kB, and cold start on the packaged app stopped being the bottleneck.'
     }
   }
 ]
