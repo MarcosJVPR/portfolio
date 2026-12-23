@@ -49,7 +49,7 @@ export default {
     testimonioPendiente: 'Testimonial pending: ask someone you worked with for a line.',
     cierreTexto: 'You have seen what a product built with judgement looks like. If you want one on your team, let us talk.',
     cierre: { antes: 'THE SAFEST THING NOW', medio: 'IS TO BE', cursiva: 'unmistakable.' },
-    controles: { pausar: 'Pause video', reproducir: 'Play video', sonido: 'Turn sound on', silencio: 'Mute' },
+    controles: { pausar: 'Pause', reproducir: 'Play', sonido: 'Turn sound on', silencio: 'Mute' },
     correo: 'Send an email'
   },
   idioma: {

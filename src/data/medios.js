@@ -8,6 +8,7 @@ export const medios = {
     poster: '/video/hero-poster.jpg',
     posterRespaldo: '/arte/hero-ciudad-1920.webp'
   },
+  musica: '/material/musica.mp3',
   logo: {
     sello: '/material/logo.svg',
     respaldo: '/favicon.svg'

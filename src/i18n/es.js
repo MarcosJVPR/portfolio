@@ -49,7 +49,7 @@ export default {
     testimonioPendiente: 'Testimonio pendiente: pide una frase a alguien con quien hayas trabajado.',
     cierreTexto: 'Has visto lo que es un producto con criterio. Si quieres uno en tu equipo, hablemos.',
     cierre: { antes: 'LO MÁS SEGURO AHORA', medio: 'ES SER', cursiva: 'inconfundible.' },
-    controles: { pausar: 'Pausar vídeo', reproducir: 'Reproducir vídeo', sonido: 'Activar sonido', silencio: 'Silenciar' },
+    controles: { pausar: 'Pausar', reproducir: 'Reproducir', sonido: 'Activar sonido', silencio: 'Silenciar' },
     correo: 'Escribir un correo'
   },
   idioma: {
