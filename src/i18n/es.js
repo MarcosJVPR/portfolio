@@ -31,6 +31,7 @@ export default {
     pieHero: 'LOGROS',
     notificaciones: [
       { quien: 'Laura', hora: 'ahora', texto: '¿Este no es el que hizo Lente Democrática?' },
+      { quien: 'Carla', hora: 'ahora', texto: '¡Es el creador de Iaranavi!' },
       { quien: 'Dani', hora: 'hace 1 min', texto: '¿No estaba trabajando con City Voice?' },
       { quien: 'Sara', hora: 'hace 3 min', texto: '¡Ey! ¡Me encantó Zolarium!' },
       { quien: 'Mamá ❤️', hora: 'hace 5 min', texto: '¡Hijo, saliste en internet! ¡Te vi! 😍' }

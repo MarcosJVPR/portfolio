@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/(arte|textura|projects|retrato|fuentes)/(.*)",
+      "source": "/(arte|textura|projects|nube|retrato|fuentes)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

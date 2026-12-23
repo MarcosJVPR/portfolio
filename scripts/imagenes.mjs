@@ -9,6 +9,7 @@ const ESFUERZO = 6
 const TAREAS = [
   { fuente: 'medios/arte', destino: 'public/arte', modo: 'responsivo', anchos: [1280, 1920, 2560] },
   { fuente: 'medios/projects', destino: 'public/projects', modo: 'unico', ancho: 1280 },
+  { fuente: 'medios/nube', destino: 'public/nube', modo: 'unico', ancho: 800 },
   { fuente: 'medios/retrato', destino: 'public/retrato', modo: 'responsivo', anchos: [320, 600] },
   { fuente: 'medios/textura', destino: 'public/textura', modo: 'sinPerdida' }
 ]

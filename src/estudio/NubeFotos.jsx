@@ -1,13 +1,34 @@
 import { useRef } from 'react'
 import { useLang } from '../i18n/LanguageContext'
 import { useAnimacion, ScrollTrigger, gsap } from './motor'
-import { proyectos } from '../data/projects'
 
 // Fotos que flotan en 3D alrededor de la frase. Sustitúyelas por tu material
 // cuando lo tengas.
-const FOTOS = proyectos
-  .filter((p) => p.imagen)
-  .flatMap((p) => [p.imagen, ...[1, 2, 3].map((n) => p.imagen.replace('.webp', `-${n}.webp`))])
+// La lista va a mano para que no haya dos pantallas iguales ni dos seguidas
+// del mismo tipo.
+const FOTOS = [
+  '/projects/iaranavi-web.webp',
+  '/projects/lente.webp',
+  '/nube/iaranavi-visor.webp',
+  '/nube/iaranavi-huevo.webp',
+  '/projects/travel.webp',
+  '/nube/iaranavi-mujer.webp',
+  '/projects/zolarium.webp',
+  '/projects/iaranavi-web-3.webp',
+  '/nube/iaranavi-luz.webp',
+  '/projects/lente-1.webp',
+  '/nube/iaranavi-caja.webp',
+  '/projects/travel-1.webp',
+  '/projects/iaranavi-web-1.webp',
+  '/nube/iaranavi-ciudad.webp',
+  '/projects/copilot.webp',
+  '/nube/iaranavi-peliculas.webp',
+  '/projects/lente-2.webp',
+  '/projects/iaranavi-web-2.webp',
+  '/nube/iaranavi-espalda.webp',
+  '/projects/travel-3.webp',
+  '/nube/iaranavi-rio.webp'
+]
 
 const RECORRIDO = 3400 // px de profundidad que avanza la cámara
 const CERCA = 260 // a partir de aquí la foto se desvanece antes de tocar la cámara
