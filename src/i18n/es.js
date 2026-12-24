@@ -128,7 +128,7 @@ export default {
       { grupo: 'Backend y datos', items: 'Node.js, Python, Flask, PostgreSQL, Supabase, MongoDB, SQL, REST', donde: 'Lente Democrática y PYME Copilot' },
       { grupo: 'IA', items: 'API de LLM (Gemini), RAG, embeddings, pgvector, funciones serverless', donde: 'PYME Copilot' },
       { grupo: 'Infraestructura', items: 'Vercel, Docker, Azure CI/CD, Git, GitHub, Bash, Agile/Scrum', donde: 'Zero Latency y Zolarium' },
-      { grupo: 'También he tocado', items: 'Java con JUnit, Three.js y shaders GLSL, Vitest y Testing Library', donde: 'Three.js en el visor 360° de Iaranavi' }
+      { grupo: 'También he tocado', items: 'Java con JUnit, Three.js y shaders GLSL, Vitest y Testing Library', donde: 'Three.js en un visor 360° para Iaranavi, sin publicar' }
     ]
   },
   trayectoria: {

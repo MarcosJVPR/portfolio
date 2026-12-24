@@ -57,22 +57,22 @@ export const proyectos = [
     repo: null,
     destacado: false,
     acento: 'var(--color-cobre)',
-    imagen: '/projects/iaranavi-web.webp',
-    capturas: ['/projects/iaranavi-web-1.webp', '/projects/iaranavi-web-2.webp', '/projects/iaranavi-web-3.webp'],
-    stack: ['Next.js', 'React 19', 'TypeScript', 'Three.js'],
+    imagen: '/projects/iaranavi-tepuy.webp',
+    capturas: ['/projects/iaranavi-tepuy-1.webp', '/projects/iaranavi-tepuy-2.webp', '/projects/iaranavi-tepuy-3.webp'],
+    stack: ['Next.js', 'React 19', 'TypeScript', 'CSS'],
     es: {
       tagline: 'Mi marca de moda de lujo. 150 piezas numeradas.',
       descripcion:
-        'Web de Iaranavi, la marca de lujo que estoy preparando. Tiene una portada en vídeo, la ficha del jersey con visor 3D, una leyenda que se cuenta al hacer scroll y un mapa interactivo, en español e inglés.',
+        'Web de Iaranavi, la marca de lujo que estoy preparando. Tiene una portada a pantalla completa, la ficha del jersey, una leyenda animada en acuarela y un mapa interactivo, en español e inglés.',
       rol: 'Marca, diseño y front completo.',
-      metricaCifra: '360°',
-      metricaTexto: 'visor 3D del jersey, hecho con Three.js a partir de sus medidas.',
+      metricaCifra: '4',
+      metricaTexto: 'versiones del vídeo de la leyenda: español e inglés, en horizontal y en vertical.',
       porQue:
         'Iaranavi es una marca propia que todavía no ha salido. Quería tener la web navegable antes que la ropa, para decidir el tono, la ficha de producto y la preventa. Las fotos de producto son referencias hechas con IA hasta tener la muestra, y el contador de reservas todavía es provisional.',
       arquitectura: [
         'Next.js con App Router, React y TypeScript estricto. Las páginas se generan como HTML estático.',
         'Escenas fijas que avanzan con el scroll: un hook calcula el progreso y lo pasa al CSS como variable, sin volver a renderizar.',
-        'Visor 360° en Three.js que solo se descarga cuando está a punto de verse en pantalla.',
+        'El vídeo de la leyenda cambia de versión según el idioma y la orientación de la pantalla, y sigue desde el mismo punto.',
         'Español e inglés con el idioma guardado, y animaciones reducidas para quien lo pide en su sistema.'
       ],
       aprendido:
@@ -81,16 +81,16 @@ export const proyectos = [
     en: {
       tagline: 'My luxury fashion brand. 150 numbered pieces.',
       descripcion:
-        'The site for Iaranavi, the luxury brand I am getting ready to launch. It has a film home page, a product page with a 3D viewer, a legend told as you scroll and an interactive map, in English and Spanish.',
+        'The site for Iaranavi, the luxury brand I am getting ready to launch. It has a full-screen home page, a product page, an animated watercolour legend and an interactive map, in English and Spanish.',
       rol: 'Brand, design and the entire frontend.',
-      metricaCifra: '360°',
-      metricaTexto: '3D viewer of the sweater, built with Three.js from its measurements.',
+      metricaCifra: '4',
+      metricaTexto: 'cuts of the legend film: English and Spanish, landscape and portrait.',
       porQue:
         'Iaranavi is my own brand and it has not launched yet. I wanted a site you could click through before the clothes arrived, to settle the tone, the product page and the presale. The product photos are AI-made references until the sample exists, and the reservation counter is still a placeholder.',
       arquitectura: [
         'Next.js with the App Router, React and strict TypeScript. Pages are prerendered as static HTML.',
         'Pinned scenes that move with the scroll: a hook works out the progress and hands it to CSS as a variable, with no re-render.',
-        'A 360° viewer in Three.js that only downloads when it is about to come on screen.',
+        'The legend film switches version with the language and the screen orientation, and carries on from the same moment.',
         'English and Spanish with the choice remembered, and reduced motion for anyone who asks for it in their system.'
       ],
       aprendido:

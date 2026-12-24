@@ -175,7 +175,7 @@ export const diagramas = {
       titulo: { es: 'Vista', en: 'View' },
       tipo: 'cliente',
       nodos: [
-        { etiqueta: 'Three.js', detalle: { es: 'jersey en 360°', en: 'sweater in 360°' } },
+        { etiqueta: { es: 'Vídeo', en: 'Film' }, detalle: { es: 'según idioma y orientación', en: 'by language and orientation' } },
         { etiqueta: 'CSS', detalle: { es: 'transiciones y animación', en: 'transitions and animation' } }
       ]
     }
