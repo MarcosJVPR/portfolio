@@ -46,7 +46,7 @@ export default {
       ['Eso es lo que buscas. Alguien que deja el sitio mejor de lo que lo encontró.']
     ],
     confianza: { antes: 'PARA QUIENES', cursiva: 'no', despues: 'QUIEREN JUGAR SEGURO.' },
-    testimonioPendiente: 'Testimonio pendiente: pide una frase a alguien con quien hayas trabajado.',
+    testimonioPendiente: 'Hueco de ejemplo para un testimonio.',
     cierreTexto: 'Has visto lo que es un producto con criterio. Si quieres uno en tu equipo, hablemos.',
     cierre: { antes: 'LO MÁS SEGURO AHORA', medio: 'ES SER', cursiva: 'inconfundible.' },
     controles: { pausar: 'Pausar', reproducir: 'Reproducir', sonido: 'Activar sonido', silencio: 'Silenciar' },

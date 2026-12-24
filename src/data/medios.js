@@ -1,6 +1,5 @@
 // Rutas del material audiovisual. Mientras un fichero no exista, el componente
-// usa el respaldo y la web sigue funcionando. Para cambiar un archivo, déjalo
-// en public/ con el nombre de aquí y no hace falta tocar código.
+// usa el respaldo.
 export const medios = {
   hero: {
     video: '/video/hero.mp4',

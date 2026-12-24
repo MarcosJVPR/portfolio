@@ -46,7 +46,7 @@ export default {
       ['That is what you are after. Someone who leaves the place better than he found it.']
     ],
     confianza: { antes: 'FOR THOSE WHO', cursiva: "don't", despues: 'WANT TO PLAY IT SAFE.' },
-    testimonioPendiente: 'Testimonial pending: ask someone you worked with for a line.',
+    testimonioPendiente: 'Example slot for a testimonial.',
     cierreTexto: 'You have seen what a product built with judgement looks like. If you want one on your team, let us talk.',
     cierre: { antes: 'THE SAFEST THING NOW', medio: 'IS TO BE', cursiva: 'unmistakable.' },
     controles: { pausar: 'Pause', reproducir: 'Play', sonido: 'Turn sound on', silencio: 'Mute' },
