@@ -41,10 +41,10 @@ const objetivos = [
     id: 'iaranavi',
     base: 'https://iaranavi.vercel.app',
     tomas: [
-      { nombre: 'iaranavi-web', ruta: '/', desplazamiento: 0, espera: 5000 },
-      { nombre: 'iaranavi-web-1', ruta: '/huehanna', desplazamiento: 0, espera: 5000 },
-      { nombre: 'iaranavi-web-2', ruta: '/leyenda', desplazamiento: 5000, espera: 5000 },
-      { nombre: 'iaranavi-web-3', ruta: '/casa', desplazamiento: 1500, espera: 5000 }
+      { nombre: 'iaranavi-tepuy', ruta: '/', desplazamiento: 0, espera: 4000 },
+      { nombre: 'iaranavi-tepuy-1', ruta: '/huehanna', desplazamiento: 0, espera: 5000 },
+      { nombre: 'iaranavi-tepuy-2', ruta: '/leyenda', desplazamiento: 0, espera: 26000 },
+      { nombre: 'iaranavi-tepuy-3', ruta: '/casa', desplazamiento: 1500, espera: 5000 }
     ]
   },
   {

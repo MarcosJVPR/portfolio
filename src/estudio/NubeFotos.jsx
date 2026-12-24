@@ -5,30 +5,30 @@ import { useAnimacion, ScrollTrigger, gsap } from './motor'
 // Imágenes que flotan en 3D alrededor de la frase. Lista explícita para evitar
 // duplicados y repartir los proyectos.
 const FOTOS = [
-  '/projects/iaranavi-web.webp',
+  '/projects/iaranavi-tepuy.webp',
   '/projects/lente.webp',
-  '/nube/iaranavi-visor.webp',
-  '/nube/iaranavi-huevo.webp',
+  '/nube/iaranavi-perfil.webp',
+  '/nube/iaranavi-piedra.webp',
   '/projects/travel.webp',
-  '/nube/iaranavi-mujer.webp',
+  '/nube/iaranavi-ella.webp',
   '/projects/zolarium-app.webp',
-  '/projects/iaranavi-web-3.webp',
-  '/nube/iaranavi-luz.webp',
+  '/projects/iaranavi-tepuy-3.webp',
+  '/nube/iaranavi-sello.webp',
   '/projects/zolarium-app-2.webp',
   '/projects/lente-1.webp',
-  '/nube/iaranavi-caja.webp',
+  '/nube/iaranavi-cuarzo.webp',
   '/projects/travel-1.webp',
-  '/projects/iaranavi-web-1.webp',
-  '/nube/iaranavi-ciudad.webp',
+  '/projects/iaranavi-tepuy-1.webp',
+  '/nube/iaranavi-atta.webp',
   '/projects/zolarium-app-3.webp',
   '/projects/copilot.webp',
-  '/nube/iaranavi-peliculas.webp',
+  '/nube/iaranavi-humo.webp',
   '/projects/lente-2.webp',
-  '/projects/iaranavi-web-2.webp',
-  '/nube/iaranavi-espalda.webp',
+  '/projects/iaranavi-tepuy-2.webp',
+  '/nube/iaranavi-valle.webp',
   '/projects/zolarium-app-1.webp',
   '/projects/travel-3.webp',
-  '/nube/iaranavi-rio.webp'
+  '/nube/iaranavi-pareja.webp'
 ]
 
 const RECORRIDO = 3400 // px de profundidad que avanza la cámara
