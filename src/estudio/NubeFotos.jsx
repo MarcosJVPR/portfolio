@@ -2,10 +2,8 @@ import { useRef } from 'react'
 import { useLang } from '../i18n/LanguageContext'
 import { useAnimacion, ScrollTrigger, gsap } from './motor'
 
-// Fotos que flotan en 3D alrededor de la frase. Sustitúyelas por tu material
-// cuando lo tengas.
-// La lista va a mano para que no haya dos pantallas iguales ni dos seguidas
-// del mismo tipo.
+// Imágenes que flotan en 3D alrededor de la frase. Lista explícita para evitar
+// duplicados y repartir los proyectos.
 const FOTOS = [
   '/projects/iaranavi-web.webp',
   '/projects/lente.webp',

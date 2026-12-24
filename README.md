@@ -1,76 +1,72 @@
-# Portafolio · Marcos Pérez
+# Portfolio · Marcos Pérez
 
 [![CI](https://github.com/MarcosJVPR/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/MarcosJVPR/portfolio/actions/workflows/ci.yml)
 
-Sitio personal bilingüe (ES/EN) con dirección de arte Solarpunk + Yoshi's Island.
-React 18 + Vite 8 + Tailwind 4 + Three.js + React Router 7, sin plantillas ni
-componentes de terceros. Todo el CSS, todos los SVG y los tres shaders GLSL de la
-escena son propios.
+Portfolio personal bilingüe (ES/EN): [marcosjvpr.vercel.app](https://marcosjvpr.vercel.app)
 
-## Arrancar
+React 18, Vite 8, Tailwind CSS 4, React Router 7, GSAP y Lenis. Tests con Vitest y
+Testing Library.
+
+## Desarrollo
 
 ```bash
 npm install
 npm run dev
-npm run build
 npm test
+npm run build
 ```
+
+La integración continua ejecuta los tests y el build con Node 22.
 
 ## Rutas
 
-- `/` portada con hero, proyectos, decisiones difíciles, sobre mí y contacto.
-- `/proyectos/:slug` caso completo de cada proyecto. Los slugs son
-  `lente-democratica`, `zolarium`, `pyme-copilot` y `travel-to-spain`.
-- Cualquier otra ruta cae en la página 404.
+| Ruta | Contenido |
+|---|---|
+| `/es`, `/en` | Portada |
+| `/es/proyectos/:slug`, `/en/proyectos/:slug` | Ficha de cada proyecto |
+| Cualquier otra | Página 404 |
 
-`vercel.json` reescribe todas las rutas a `index.html`, que es lo que evita el 404
-del servidor cuando alguien recarga estando en una página de detalle.
+`/` redirige al idioma guardado o al detectado en el navegador. `vercel.json` reescribe
+todas las rutas a `index.html` para que funcionen al recargar.
 
-## Lo que tienes que reemplazar antes de publicar
+## Estructura
 
-1. **Capturas de los proyectos** en `public/projects/`. Ahora mismo hay marcadores
-   generados. Cada proyecto necesita cinco imágenes de 1600×1100:
-   - `<id>.jpg` captura real del sitio, la que se ve en reposo en la tarjeta.
-   - `<id>-arte.jpg` ilustración Solarpunk que revela el efecto obturador al hover.
-   - `<id>-1.jpg`, `<id>-2.jpg`, `<id>-3.jpg` galería de la página de detalle.
+```
+src/
+  paginas/      portada, ficha de proyecto y 404
+  components/   portada, carrusel, barra, pie, diagramas y metadatos
+  estudio/      intro, nube 3D, manifiesto, experiencia, cierre, música y scroll
+  data/         proyectos, diagramas de arquitectura y rutas de los medios
+  i18n/         textos en español e inglés
+  test/         tests
+scripts/        capturas, imágenes, fuentes, sitemap y metadatos
+medios/         imágenes originales
+public/         ficheros servidos, con las imágenes ya convertidas a WebP
+```
 
-   Los `<id>` son `lente`, `zolarium`, `copilot` y `travel`.
-2. **Los enlaces a repositorios** en `src/data/projects.js`. Sólo Zolarium tiene
-   uno puesto; los demás están en `null` y el botón de código no se renderiza hasta
-   que los rellenes. Si un repo es privado, déjalo en `null`.
-3. **`public/og.png`**, imagen de 1200×630 para cuando compartas el enlace.
-4. **`public/cv/Marcos_Perez_CV.pdf`** contiene tu CV actual. Sustitúyelo cuando lo
-   actualices y los botones de descarga seguirán funcionando.
+## Detalles técnicos
 
-## Rendimiento
+- **Animación:** las secciones se animan con GSAP ScrollTrigger sobre el scroll de Lenis.
+  Ninguno de los dos se activa con `prefers-reduced-motion`.
+- **Nube 3D:** transformaciones CSS con perspectiva, calculadas a partir del avance del scroll.
+- **Música:** se descarga solo al activar el sonido y se detiene con la pestaña oculta.
+- **SEO:** metadatos por ruta e idioma, datos estructurados y sitemap generado en el build.
+- **Seguridad:** `vercel.json` define CSP, HSTS y el resto de cabeceras.
 
-El presupuesto está en la ruta crítica, no en el total:
+## Scripts
 
-| Recurso | Tamaño gzip | Cuándo se descarga |
-|---|---|---|
-| JS de aplicación | ~71 kB | siempre |
-| CSS | ~6 kB | siempre |
-| Three.js + escena | ~222 kB | sólo escritorio, tras `requestIdleCallback` |
+| Comando | Qué hace |
+|---|---|
+| `npm run capturas` | Captura las webs de los proyectos con Playwright en `medios/projects` |
+| `npm run imagenes` | Convierte las imágenes de `medios/` a WebP en `public/` |
+| `npm run og` | Genera la imagen para redes sociales |
+| `npm run cv` | Escribe los metadatos del PDF del CV |
+| `npm run fuentes` | Descarga las fuentes y genera `src/fuentes.css` |
 
-La escena WebGL no se carga si el usuario tiene `prefers-reduced-motion`, si la
-pantalla mide menos de 720 px, si el dispositivo declara menos de 4 GB de memoria
-o menos de 4 núcleos. En esos casos se ve `.respaldo-estatico`, un degradado CSS
-con la misma paleta. El texto del hero es HTML plano y no espera a nada, así que
-el LCP no depende de Three.js.
+Las imágenes se sirven con caché `immutable` de un año: al sustituir una hay que cambiarle
+el nombre.
 
-## Dirección de arte
+## Despliegue
 
-El efecto de dibujo sobre imagen se compone en tres capas:
-
-- Fotografía o render de fondo.
-- Trazos SVG con los filtros `trazoIrregular` y `lavadoAcuarela`, que aplican
-  `feTurbulence` + `feDisplacementMap` para romper la línea perfecta del vector.
-- Grano de papel fijo a pantalla completa en `mix-blend-mode: multiply`.
-
-Tipografía: Fraunces con los ejes `SOFT` y `WONK` activados para los titulares,
-Karla para el resto.
-
-## Despliegue en Vercel
-
-Framework preset Vite, build `npm run build`, directorio de salida `dist`.
-Sin variables de entorno.
+Vercel, con el preset de Vite y salida en `dist`. No necesita variables de entorno. Fuera de
+Vercel, `SITIO` define el dominio para el sitemap y las metas sociales.

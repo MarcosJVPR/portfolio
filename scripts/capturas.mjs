@@ -26,7 +26,7 @@ const objetivos = [
       { nombre: 'lente-3', ruta: '/', desplazamiento: 3000 }
     ]
   },
-  // Zolarium pide cuenta: sus capturas (zolarium-app*.jpg) las hace Marcos a mano
+  // Zolarium requiere iniciar sesión: sus capturas (zolarium-app*.jpg) son manuales
   {
     id: 'copilot',
     base: 'https://ai-for-small-businesses.vercel.app',
